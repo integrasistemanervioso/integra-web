@@ -255,6 +255,14 @@
   .pl .pz small{font-family:"Nunito",sans-serif;font-size:15px;color:var(--muted);font-weight:700;margin-left:6px}
   .pl ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;font-size:16px}
   .pl li::before{content:"✓ ";color:var(--euca);font-weight:800}
+  .core{background:var(--euca-deep);color:#fff;border-radius:16px;padding:18px 20px;font-size:17px;line-height:1.5;margin-bottom:14px}
+  .core b{display:block;font-family:"Baloo 2",sans-serif;font-size:22px;margin-bottom:4px}
+  .gifts{background:#fff;border:2px dashed var(--euca);border-radius:16px;padding:18px 20px;margin-bottom:22px}
+  .gifts b{display:block;font-size:18px;color:var(--euca-deep);margin-bottom:8px}
+  .gifts ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:16px;font-weight:700;color:var(--ink)}
+  .gifts li{display:flex;gap:10px;align-items:flex-start}
+  .pl .who{font-weight:800;color:var(--euca-deep);font-size:17px}
+  @media (min-width:700px){.gifts ul{grid-template-columns:1fr 1fr}}
   .inc{margin-top:16px;background:var(--euca-deep);color:#fff;border-radius:16px;padding:16px 18px;font-weight:700;font-size:17px}
   @media (min-width:800px){.plans{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:420px){.outs{grid-template-columns:1fr}}
@@ -350,7 +358,7 @@
     <ol class="steps4">
       <li>Elegís tu opción y pagás.</li>
       <li>Me mandás la historia clínica y videos cortitos. Mientras, ves la masterclass y la guía.</li>
-      <li>Te digo qué le pasa y qué hacer. En el Esencial, por escrito y en audios, y practicamos balanceos y masajitos en una videollamada. En Pro y VIP, en una videollamada por Zoom, donde practicamos juntas con tu bebé. Te llevás una rutina flexible, a medida de tu bebé.</li>
+      <li>Te digo qué le pasa y qué hacer. En el Esencial te mando la devolución y su rutina por WhatsApp, y practicamos balanceos y masajitos en una videollamada. En Pro y VIP te lo explico en una videollamada, armamos juntas su rutina y practicamos con tu bebé.</li>
       <li>En el seguimiento ajustamos lo que haga falta.</li>
     </ol>
   </div>
@@ -389,25 +397,41 @@
 <section class="plans-sec" id="opciones">
   <div class="wrap wide">
     <h2>Opciones y precios</h2>
+    <div class="core">
+      <b>Lo más importante del 1:1</b>
+      Evalúo a tu bebé con su historia clínica y sus videos, y te digo qué lo está irritando y qué necesita para cambiarlo. Puede ser una sola cosa o varias: lo descubrimos juntas.
+    </div>
+    <div class="gifts">
+      <b>🎁 Las tres opciones incluyen, de regalo:</b>
+      <ul>
+        <li><span>🎬</span>Masterclass "No es cólico, es sistema nervioso"</li>
+        <li><span>🤲</span>Videos de balanceos</li>
+        <li><span>💆</span>Videos de masajitos</li>
+        <li><span>📖</span>Guía "Conocer a tu bebé"</li>
+        <li><span>🌿</span>Guía y audio para cuidarte vos</li>
+      </ul>
+    </div>
     <div class="plans">
       <div class="pl">
         <span class="nm">Esencial</span>
         <span class="pz">USD 290<small>$440.000</small></span>
-        <ul><li>Mi devolución por escrito y en audios</li><li>Videollamada de práctica: balanceos y masajitos</li><li>1 seguimiento por mensaje, de voz o escrito</li></ul>
+        <span class="who">Te doy todo listo.</span>
+        <ul><li>Evaluación de tu bebé</li><li>Mi devolución por WhatsApp: qué le pasa y su rutina, lista para aplicar</li><li>Videollamada de 1 h para practicar balanceos y masajitos</li><li>1 seguimiento de 30 min por WhatsApp, en vivo, el día y horario que pactamos</li></ul>
       </div>
       <div class="pl hl">
         <span class="badge">Recomendado</span>
         <span class="nm">Pro</span>
         <span class="pz">USD 440<small>$670.000</small></span>
-        <ul><li>Mi devolución por escrito y en audios</li><li>Videollamada por Zoom (1 h): practicamos juntas con tu bebé</li><li>1 seguimiento por Zoom</li></ul>
+        <span class="who">Lo armamos juntas.</span>
+        <ul><li>Evaluación de tu bebé</li><li>Devolución en videollamada de 1 h: te explico qué le pasa, armamos juntas su rutina y practicamos con tu bebé</li><li>1 seguimiento de 30 min por videollamada</li></ul>
       </div>
       <div class="pl">
         <span class="nm">VIP</span>
         <span class="pz">USD 840<small>$1.280.000</small></span>
-        <ul><li>Todo lo del Pro</li><li>Prioridad: te atiendo antes. Tu devolución llega en 2 o 3 días y tus seguimientos van primero en mi agenda</li><li>3 seguimientos por Zoom, más seguidos o más espaciados según cómo vaya tu bebé</li><li>Me escribís durante todo el acompañamiento y te respondo en el día</li><li>Al final, videos nuevos: comparamos el antes y el después</li></ul>
+        <span class="who">Te acompaño de cerca durante 45 días.</span>
+        <ul><li>Todo lo del Pro</li><li>3 seguimientos de 30 min por videollamada, más seguidos o más espaciados según cómo vaya tu bebé</li><li>Me escribís por WhatsApp durante los 45 días y te respondo en el día</li><li>Prioridad: tu devolución llega en 2 o 3 días</li><li>Al final, videos nuevos: comparamos el antes y el después</li></ul>
       </div>
     </div>
-    <div class="inc"><strong>Lo que hace distinto al 1:1:</strong> evalúo a tu bebé con su historia clínica y sus videos, y te digo qué lo está irritando y qué necesita para cambiar. Practicamos en vivo los balanceos y masajitos. Las tres opciones incluyen además la masterclass "No es cólico, es sistema nervioso", los videos de balanceos y masajitos (<a href="../criar-liviano/" style="color:#fff">Criar Liviano</a>), la guía "Conocer a tu bebé", la guía para regularte vos y el audio de relajación. También vemos la regulación del adulto que acompaña a ese bebé.</div>
     <div class="perks">
       <div class="perk"><span>➕</span>Seguimiento extra: USD 150.</div>
       <div class="perk"><span>🎁</span>Calma + Neurodesarrollo: 10% off.</div>
@@ -465,11 +489,11 @@
 <section style="padding-top:0">
   <div class="wrap">
     <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Cómo son los seguimientos?</summary><div class="det">Pactamos día y horario. En el Esencial es un seguimiento por mensaje de WhatsApp, de voz o escrito. En Pro y VIP, una videollamada de 30 minutos por Zoom. El día antes me mandás tus dudas, así aprovechamos todo el tiempo.</div></details>
-    <details><summary>¿Qué opción me conviene?</summary><div class="det">Si querés mi evaluación y practicar conmigo los balanceos y masajitos, Esencial. Si además querés que te cuente todo y armemos juntas su rutina flexible en vivo, Pro. Si querés que te acompañe más de cerca, con mensajes entre un Zoom y otro, y ver el antes y el después, VIP. Si no sabés, escribime y lo vemos.</div></details>
+    <details><summary>¿Cómo son los seguimientos?</summary><div class="det">Todos duran 30 minutos y pactamos día y horario. En el Esencial es por WhatsApp, como una charla en vivo: me contás cómo van y lo vamos viendo. En Pro y VIP es por videollamada. El día antes me mandás tus dudas, así aprovechamos todo el tiempo.</div></details>
+    <details><summary>¿Qué opción me conviene?</summary><div class="det">Si querés que te dé todo listo por WhatsApp y practicar conmigo los balanceos y masajitos, Esencial. Si querés que te explique todo en vivo y armemos juntas su rutina, Pro. Si querés que te acompañe de cerca durante 45 días, con 3 seguimientos, mensajes por WhatsApp y el antes y el después, VIP. Si no sabés, escribime y lo vemos.</div></details>
     <details><summary>¿Y cuando mi bebé ya esté tranquilo?</summary><div class="det">Ahí podés seguir con Neurodesarrollo: juegos y movimientos simples para acompañar su desarrollo según su edad. Si sumás las dos, tenés 10% off.</div></details>
     <details><summary>¿Con la consulta online se arregla todo?</summary><div class="det">Depende de tu bebé. Si lo que tiene es que quedó en alerta, sí: aprendés a calmarlo y en general alcanza. Si además tiene tensión en el cuello, la espalda o la cintura, o plagiocefalia, eso se trabaja con las manos, en persona. En la consulta lo descubrimos y te guío para encontrar a alguien formado en bebés. Si estás en San Rafael, lo hacemos conmigo.</div></details>
-    <details><summary>¿Te puedo escribir entre un encuentro y otro?</summary><div class="det">Podés contarme cómo se sienten y cómo van: me gusta ir viéndolo. Las dudas las resolvemos en los seguimientos, cara a cara, porque así te quedan mucho más claras. En el VIP sí me podés escribir tus dudas durante todo el acompañamiento, y te respondo en el día (de lunes a viernes). Si surge algo urgente o una duda muy importante, lo vemos antes, o adelantamos el seguimiento.</div></details>
+    <details><summary>¿Te puedo escribir entre un encuentro y otro?</summary><div class="det">Podés contarme cómo se sienten y cómo van: me gusta ir viéndolo. Las dudas las resolvemos en los seguimientos, cara a cara, porque así te quedan mucho más claras. En el VIP sí me podés escribir tus dudas durante los 45 días, y te respondo en el día (de lunes a viernes). Si surge algo urgente o una duda muy importante, lo vemos antes, o adelantamos el seguimiento.</div></details>
     <details><summary>¿Sirve si vivo en otro país?</summary><div class="det">Sí. Todo es online y acompaño a familias de todo el mundo. Coordinamos el horario según tu zona.</div></details>
     <details><summary>¿Para qué edad es?</summary><div class="det">De 0 a 3 años. Aunque tu hijo ya no sea tan bebé, podemos ver qué está pasando. La historia clínica y lo que necesita su día se arman según la edad de tu bebé.</div></details>
     <details><summary>¿Cuál es la diferencia con Criar Liviano y la masterclass?</summary><div class="det">En la masterclass y en Criar Liviano te enseño a calmar a tu bebé y a regularte vos, sin evaluarlo. En el 1:1 tenés todo eso y además miro a tu bebé: descubrimos qué le pasa (si son gases, si le duele la espalda, si necesita más contacto) y te digo qué necesita para estar mejor. También vemos la regulación del adulto que acompaña a ese bebé.</div></details>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mi diario · Del Alerta a la Calma</title>
+<meta name="theme-color" content="#5C7566">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi diario">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EFE4; --sand:#ECE4D3; --card:#fffdf8;
+    --euca:#7C9585; --euca-deep:#5C7566; --euca-soft:#e3eae4;
+    --ink:#33372f; --muted:#6b6f66; --line:#e2d9c6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+  h1,h2{font-family:"Baloo 2","Nunito",sans-serif;color:var(--euca-deep);margin:0;line-height:1.1}
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+  header{background:var(--euca-deep);color:#fff;padding:22px 0 20px}
+  header h1{color:#fff;font-size:28px}
+  header p{margin:6px 0 0;font-size:16px;opacity:.92}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+  .daybar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+  .daybar button{background:#fff;border:1px solid var(--line);border-radius:14px;width:48px;height:48px;font-size:22px;color:var(--euca-deep);cursor:pointer}
+  .daybar button:disabled{opacity:.35}
+  .daylabel{text-align:center;font-weight:800;color:var(--euca-deep);font-size:19px}
+  .daylabel small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+  .q{font-weight:800;margin:0 0 10px;font-size:18px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{flex:1 1 0;min-width:0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 4px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .opt span{font-size:26px;line-height:1.1}
+  .opt.on{border-color:var(--euca-deep);background:var(--euca-soft)}
+  .step{display:flex;align-items:center;gap:14px}
+  .step button{width:52px;height:52px;border-radius:50%;border:2px solid var(--euca);background:#fff;font-size:26px;color:var(--euca-deep);cursor:pointer}
+  .step output{min-width:70px;text-align:center;font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;color:var(--euca-deep)}
+  .hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+  textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+  textarea{min-height:90px;resize:vertical}
+  .saved{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--euca-deep);color:#fff;padding:8px 16px;border-radius:999px;font-weight:800;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .saved.show{opacity:1}
+  .btn{display:block;width:100%;text-align:center;background:var(--euca-deep);color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--euca-deep);border:2px solid var(--euca)}
+  .week{list-style:none;padding:0;margin:0}
+  .week li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .week li:last-child{border-bottom:0}
+  .week b{color:var(--euca-deep)}
+  .week .empty{color:var(--muted)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  details summary{cursor:pointer;font-weight:800;color:var(--euca-deep)}
+  #setup{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Mi diario 🌿</h1>
+    <p id="sub">Del Alerta a la Calma · 2 minutos por día</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="setup">
+    <h2 style="font-size:22px">Antes de empezar</h2>
+    <p style="margin:8px 0 14px">Así te mando todo con el nombre de tu bebé.</p>
+    <label class="q" for="baby">¿Cómo se llama tu bebé?</label>
+    <input type="text" id="baby" autocomplete="off" style="margin:8px 0 14px">
+    <label class="q" for="me">¿Y vos?</label>
+    <input type="text" id="me" autocomplete="off" style="margin:8px 0 16px">
+    <button class="btn" id="start">Empezar</button>
+  </section>
+
+  <div id="app">
+    <div class="daybar">
+      <button id="prev" aria-label="Día anterior">‹</button>
+      <div class="daylabel" id="daylabel"></div>
+      <button id="next" aria-label="Día siguiente">›</button>
+    </div>
+
+    <section class="card">
+      <p class="q">¿Cómo durmió anoche?</p>
+      <div class="opts" data-k="sueno">
+        <button class="opt" data-v="Mal"><span>😣</span>Mal</button>
+        <button class="opt" data-v="Más o menos"><span>😐</span>Más o menos</button>
+        <button class="opt" data-v="Bien"><span>😊</span>Bien</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row2">
+        <div>
+          <p class="q">¿Cuántas veces se despertó?</p>
+          <div class="step" data-k="despertares" data-step="1" data-max="20">
+            <button data-d="-1" aria-label="Menos">−</button><output>–</output><button data-d="1" aria-label="Más">+</button>
+          </div>
+        </div>
+      </div>
+      <p class="q" style="margin-top:16px">¿Cuántas horas durmió en total?</p>
+      <div class="step" data-k="horas" data-step="0.5" data-max="24">
+        <button data-d="-1" aria-label="Menos">−</button><output>–</output><button data-d="1" aria-label="Más">+</button>
+      </div>
+      <p class="hint">Sumando día y noche. Si no sabés, más o menos está bien.</p>
+    </section>
+
+    <section class="card">
+      <p class="q">¿Cómo estuvo de irritable hoy?</p>
+      <div class="opts" data-k="irritable">
+        <button class="opt" data-v="1"><span>😊</span>Nada</button>
+        <button class="opt" data-v="2"><span>🙂</span>Poco</button>
+        <button class="opt" data-v="3"><span>😐</span>Algo</button>
+        <button class="opt" data-v="4"><span>😟</span>Bastante</button>
+        <button class="opt" data-v="5"><span>😫</span>Mucho</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q">¿Y su panza? (gases, molestias)</p>
+      <div class="opts" data-k="panza">
+        <button class="opt" data-v="Tranquila"><span>😊</span>Tranquila</button>
+        <button class="opt" data-v="Algo molesta"><span>😐</span>Algo</button>
+        <button class="opt" data-v="Muy molesta"><span>😣</span>Mucho</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q">¿Pudieron hacer su rutina?</p>
+      <div class="opts" data-k="rutina">
+        <button class="opt" data-v="Toda"><span>🌿</span>Toda</button>
+        <button class="opt" data-v="Una parte"><span>🌱</span>Una parte</button>
+        <button class="opt" data-v="Casi nada"><span>🍂</span>Casi nada</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q">¿Y vos cómo estás hoy?</p>
+      <div class="opts" data-k="yo">
+        <button class="opt" data-v="1"><span>😫</span>Sin pilas</button>
+        <button class="opt" data-v="2"><span>😟</span>Con sueño</button>
+        <button class="opt" data-v="3"><span>😐</span>Ahí</button>
+        <button class="opt" data-v="4"><span>🙂</span>Bien</button>
+        <button class="opt" data-v="5"><span>😊</span>Muy bien</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q"><label for="nota">¿Algo para contarme?</label></p>
+      <textarea id="nota" placeholder="Lo que notaste hoy, lo que funcionó, lo que te preocupa…"></textarea>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:22px;margin-bottom:6px">Tu semana</h2>
+      <ul class="week" id="week"></ul>
+      <button class="btn" id="send" style="margin-top:16px">Mandarle la semana a Noe 💬</button>
+      <p class="hint" style="text-align:center">Se abre WhatsApp con todo escrito. Solo tocás enviar.</p>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>📲 Tenerlo como app en tu celular</summary>
+        <p style="margin:10px 0 6px"><b>iPhone:</b> en Safari, tocá el botón de compartir y después "Agregar a inicio".</p>
+        <p style="margin:0 0 6px"><b>Android:</b> en Chrome, tocá los tres puntitos y después "Agregar a la pantalla principal".</p>
+        <p class="hint">Lo que anotás se guarda solo en este celular. Nadie más lo ve hasta que me lo mandás.</p>
+      </details>
+      <details style="margin-top:12px">
+        <summary>✏️ Cambiar nombres</summary>
+        <button class="btn ghost" id="rename" style="margin-top:10px">Cambiar el nombre de mi bebé o el mío</button>
+      </details>
+    </section>
+  </div>
+</main>
+
+<div class="saved" id="saved">Guardado ✓</div>
+
+<script>
+(function(){
+  var WA='5492604419242';
+  var KEY='integra-diario-v1';
+  var mem={profile:null,days:{}};
+  function load(){try{var r=localStorage.getItem(KEY);if(r){mem=JSON.parse(r)||mem;mem.days=mem.days||{};}}catch(e){}}
+  function store(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}
+  load();
+
+  var DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  var CORTO=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function fromIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  var today=iso(new Date());
+  var cur=today;
+
+  var $=function(id){return document.getElementById(id);};
+  var flashT;
+  function flash(){var s=$('saved');s.classList.add('show');clearTimeout(flashT);flashT=setTimeout(function(){s.classList.remove('show');},900);}
+  function day(){return mem.days[cur]||(mem.days[cur]={});}
+  function save(){store();flash();renderWeek();}
+
+  function render(){
+    var d=fromIso(cur);
+    var label=cur===today?'Hoy':(iso(new Date(Date.now()-864e5))===cur?'Ayer':DIAS[d.getDay()]);
+    $('daylabel').innerHTML=label+'<small>'+DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'</small>';
+    $('next').disabled=(cur===today);
+    var data=mem.days[cur]||{};
+    document.querySelectorAll('.opts').forEach(function(g){
+      var k=g.dataset.k;
+      g.querySelectorAll('.opt').forEach(function(b){b.classList.toggle('on',data[k]===b.dataset.v);});
+    });
+    document.querySelectorAll('.step').forEach(function(s){
+      var v=data[s.dataset.k];
+      s.querySelector('output').textContent=(v===undefined||v===null)?'–':String(v).replace('.',',');
+    });
+    $('nota').value=data.nota||'';
+    renderWeek();
+  }
+
+  document.querySelectorAll('.opts').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.opt');if(!b)return;
+      var dd=day(),k=g.dataset.k;
+      dd[k]=(dd[k]===b.dataset.v)?undefined:b.dataset.v;
+      render();save();
+    });
+  });
+  document.querySelectorAll('.step').forEach(function(s){
+    s.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      var dd=day(),k=s.dataset.k,st=parseFloat(s.dataset.step),mx=parseFloat(s.dataset.max);
+      var dl=parseInt(b.dataset.d,10);var v=(dd[k]===undefined||dd[k]===null)?(k==='horas'?10:dl*st):dd[k]+dl*st;
+      v=Math.max(0,Math.min(mx,v));
+      dd[k]=Math.round(v*2)/2;
+      render();save();
+    });
+  });
+  var notaT;
+  $('nota').addEventListener('input',function(){var dd=day();dd.nota=this.value;clearTimeout(notaT);notaT=setTimeout(save,500);});
+
+  $('prev').addEventListener('click',function(){var d=fromIso(cur);d.setDate(d.getDate()-1);cur=iso(d);render();});
+  $('next').addEventListener('click',function(){if(cur===today)return;var d=fromIso(cur);d.setDate(d.getDate()+1);cur=iso(d);render();});
+
+  function last7(){var out=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);out.push(iso(d));}return out;}
+  function resumen(x){
+    var p=[];
+    if(x.sueno)p.push('Durmió '+x.sueno.toLowerCase());
+    if(x.despertares!==undefined&&x.despertares!==null)p.push(x.despertares+(x.despertares==1?' despertar':' despertares'));
+    if(x.horas!==undefined&&x.horas!==null)p.push(String(x.horas).replace('.',',')+' h');
+    if(x.irritable)p.push('Irritable '+x.irritable+'/5');
+    if(x.panza)p.push('Panza '+x.panza.toLowerCase());
+    if(x.rutina)p.push('Rutina: '+x.rutina.toLowerCase());
+    if(x.yo)p.push('Yo: '+x.yo+'/5');
+    return p.join(' · ');
+  }
+  function renderWeek(){
+    var ul=$('week');ul.innerHTML='';
+    last7().forEach(function(k){
+      var d=fromIso(k),x=mem.days[k]||{},r=resumen(x);
+      var li=document.createElement('li');
+      li.innerHTML='<b>'+CORTO[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'</b><span class="'+(r?'':'empty')+'" style="text-align:right">'+(r?(x.sueno?({'Mal':'😣','Más o menos':'😐','Bien':'😊'})[x.sueno]+' ':'')+(x.irritable?'irritable '+x.irritable+'/5':'listo ✓'):'sin completar')+'</span>';
+      li.style.cursor='pointer';
+      li.addEventListener('click',function(){cur=k;render();window.scrollTo({top:0,behavior:'smooth'});});
+      ul.appendChild(li);
+    });
+  }
+
+  $('send').addEventListener('click',function(){
+    var p=mem.profile||{};
+    var t='Hola Noe! Te mando el diario de la semana de '+(p.baby||'mi bebé')+' 🌿\n';
+    last7().forEach(function(k){
+      var d=fromIso(k),x=mem.days[k]||{},r=resumen(x);
+      t+='\n*'+CORTO[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'*: '+(r||'sin completar');
+      if(x.nota&&x.nota.trim())t+='\n   📝 '+x.nota.trim();
+    });
+    t+='\n\n'+(p.me?p.me:'');
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t.trim()),'_blank');
+  });
+
+  function showSetup(){$('setup').style.display='block';$('app').style.display='none';var p=mem.profile||{};$('baby').value=p.baby||'';$('me').value=p.me||'';}
+  function showApp(){$('setup').style.display='none';$('app').style.display='block';var p=mem.profile||{};$('sub').textContent=(p.baby?'El diario de '+p.baby:'Del Alerta a la Calma')+' · 2 minutos por día';render();}
+  $('start').addEventListener('click',function(){mem.profile={baby:$('baby').value.trim(),me:$('me').value.trim()};store();showApp();});
+  $('rename').addEventListener('click',showSetup);
+
+  if(mem.profile)showApp();else showSetup();
+})();
+</script>
+</body>
+</html>

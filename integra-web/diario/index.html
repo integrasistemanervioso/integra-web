@@ -55,6 +55,12 @@
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   details summary{cursor:pointer;font-weight:800;color:var(--euca-deep)}
   #setup{display:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+  .chip.on{border-color:var(--euca-deep);background:var(--euca-soft)}
+  .siesta{margin-top:14px}
+  .siesta .q{font-size:16px;margin-bottom:8px}
+  .siesta .opt{font-size:14px;padding:10px 2px}
 </style>
 </head>
 <body>
@@ -85,28 +91,31 @@
     </div>
 
     <section class="card">
+      <h2 style="font-size:21px;margin-bottom:12px">🌙 La noche</h2>
       <p class="q">¿Cómo durmió anoche?</p>
       <div class="opts" data-k="sueno">
         <button class="opt" data-v="Mal"><span>😣</span>Mal</button>
         <button class="opt" data-v="Más o menos"><span>😐</span>Más o menos</button>
         <button class="opt" data-v="Bien"><span>😊</span>Bien</button>
       </div>
+      <p class="q" style="margin-top:16px">¿Cuántas horas durmió de noche?</p>
+      <div class="step" data-k="noche_h" data-step="0.5" data-max="16" data-start="8">
+        <button data-d="-1" aria-label="Menos">−</button><output>–</output><button data-d="1" aria-label="Más">+</button>
+      </div>
+      <p class="q" style="margin-top:16px">¿Cuántas veces se despertó?</p>
+      <div class="step" data-k="noche_desp" data-step="1" data-max="20" data-start="0">
+        <button data-d="-1" aria-label="Menos">−</button><output>–</output><button data-d="1" aria-label="Más">+</button>
+      </div>
+      <p class="hint">Si no sabés exacto, más o menos está bien.</p>
     </section>
 
     <section class="card">
-      <div class="row2">
-        <div>
-          <p class="q">¿Cuántas veces se despertó?</p>
-          <div class="step" data-k="despertares" data-step="1" data-max="20">
-            <button data-d="-1" aria-label="Menos">−</button><output>–</output><button data-d="1" aria-label="Más">+</button>
-          </div>
-        </div>
-      </div>
-      <p class="q" style="margin-top:16px">¿Cuántas horas durmió en total?</p>
-      <div class="step" data-k="horas" data-step="0.5" data-max="24">
+      <h2 style="font-size:21px;margin-bottom:12px">☀️ Las siestas</h2>
+      <p class="q">¿Cuántas siestas hizo hoy?</p>
+      <div class="step" data-k="siestas" data-step="1" data-max="8" data-start="0">
         <button data-d="-1" aria-label="Menos">−</button><output>–</output><button data-d="1" aria-label="Más">+</button>
       </div>
-      <p class="hint">Sumando día y noche. Si no sabés, más o menos está bien.</p>
+      <div id="siestaList"></div>
     </section>
 
     <section class="card">
@@ -136,16 +145,35 @@
         <button class="opt" data-v="Una parte"><span>🌱</span>Una parte</button>
         <button class="opt" data-v="Casi nada"><span>🍂</span>Casi nada</button>
       </div>
+      <p class="q" style="margin-top:16px">¿Qué hicieron hoy?</p>
+      <div class="chips" data-k="hicimos">
+        <button class="chip" data-v="Balanceos">Balanceos</button>
+        <button class="chip" data-v="Masajitos">Masajitos</button>
+        <button class="chip" data-v="Upa y contacto">Upa y contacto</button>
+        <button class="chip" data-v="Boca abajo">Boca abajo</button>
+        <button class="chip" data-v="Baño tranquilo">Baño tranquilo</button>
+        <button class="chip" data-v="Luz baja a la noche">Luz baja a la noche</button>
+        <button class="chip" data-v="Respiré y me regulé">Respiré y me regulé</button>
+      </div>
+      <p class="hint">Tocá todas las que hicieron. Si hicieron otra cosa de su rutina, contámela abajo.</p>
     </section>
 
     <section class="card">
-      <p class="q">¿Y vos cómo estás hoy?</p>
+      <h2 style="font-size:21px;margin-bottom:4px">💛 Y vos</h2>
+      <p class="hint" style="margin:0 0 12px">Vos también importás. Sobre todo vos, que lo sostenés todo el día.</p>
+      <p class="q">¿Cómo estás hoy?</p>
       <div class="opts" data-k="yo">
         <button class="opt" data-v="1"><span>😫</span>Sin pilas</button>
         <button class="opt" data-v="2"><span>😟</span>Con sueño</button>
         <button class="opt" data-v="3"><span>😐</span>Ahí</button>
         <button class="opt" data-v="4"><span>🙂</span>Bien</button>
         <button class="opt" data-v="5"><span>😊</span>Muy bien</button>
+      </div>
+      <p class="q" style="margin-top:16px">¿Pudiste descansar algo?</p>
+      <div class="opts" data-k="descanso">
+        <button class="opt" data-v="Nada"><span>🥱</span>Nada</button>
+        <button class="opt" data-v="Un poco"><span>😌</span>Un poco</button>
+        <button class="opt" data-v="Sí"><span>😴</span>Sí</button>
       </div>
     </section>
 
@@ -215,6 +243,11 @@
       s.querySelector('output').textContent=(v===undefined||v===null)?'–':String(v).replace('.',',');
     });
     $('nota').value=data.nota||'';
+    document.querySelectorAll('.chips').forEach(function(g){
+      var arr=data[g.dataset.k]||[];
+      g.querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',arr.indexOf(b.dataset.v)>-1);});
+    });
+    renderSiestas(data);
     renderWeek();
   }
 
@@ -230,11 +263,37 @@
     s.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b)return;
       var dd=day(),k=s.dataset.k,st=parseFloat(s.dataset.step),mx=parseFloat(s.dataset.max);
-      var dl=parseInt(b.dataset.d,10);var v=(dd[k]===undefined||dd[k]===null)?(k==='horas'?10:dl*st):dd[k]+dl*st;
+      var dl=parseInt(b.dataset.d,10);var v=(dd[k]===undefined||dd[k]===null)?(parseFloat(s.dataset.start)>0?parseFloat(s.dataset.start):dl*st):dd[k]+dl*st;
       v=Math.max(0,Math.min(mx,v));
       dd[k]=Math.round(v*2)/2;
       render();save();
     });
+  });
+  document.querySelectorAll('.chips').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.chip');if(!b)return;
+      var dd=day(),k=g.dataset.k,arr=dd[k]||[],i=arr.indexOf(b.dataset.v);
+      if(i>-1)arr.splice(i,1);else arr.push(b.dataset.v);
+      dd[k]=arr;render();save();
+    });
+  });
+  var DUR=['Menos de 30 min','30 a 60 min','1 a 2 h','Más de 2 h'];
+  var DURC=['-30 min','30-60 min','1-2 h','+2 h'];
+  function renderSiestas(data){
+    var box=$('siestaList');box.innerHTML='';
+    var n=data.siestas||0,durs=data.siesta_dur||[];
+    for(var i=0;i<n;i++){
+      var w=document.createElement('div');w.className='siesta';
+      var h='<p class="q">Siesta '+(i+1)+': ¿cuánto duró?</p><div class="opts">';
+      DUR.forEach(function(d,j){h+='<button class="opt'+(durs[i]===DURC[j]?' on':'')+'" data-i="'+i+'" data-v="'+DURC[j]+'">'+d+'</button>';});
+      w.innerHTML=h+'</div>';box.appendChild(w);
+    }
+  }
+  $('siestaList').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var dd=day();dd.siesta_dur=dd.siesta_dur||[];var i=+b.dataset.i;
+    dd.siesta_dur[i]=(dd.siesta_dur[i]===b.dataset.v)?null:b.dataset.v;
+    render();save();
   });
   var notaT;
   $('nota').addEventListener('input',function(){var dd=day();dd.nota=this.value;clearTimeout(notaT);notaT=setTimeout(save,500);});
@@ -245,13 +304,23 @@
   function last7(){var out=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);out.push(iso(d));}return out;}
   function resumen(x){
     var p=[];
-    if(x.sueno)p.push('Durmió '+x.sueno.toLowerCase());
-    if(x.despertares!==undefined&&x.despertares!==null)p.push(x.despertares+(x.despertares==1?' despertar':' despertares'));
-    if(x.horas!==undefined&&x.horas!==null)p.push(String(x.horas).replace('.',',')+' h');
+    var noche=[];
+    if(x.sueno)noche.push(x.sueno.toLowerCase());
+    if(x.noche_h!==undefined&&x.noche_h!==null)noche.push(String(x.noche_h).replace('.',',')+' h');
+    if(x.noche_desp!==undefined&&x.noche_desp!==null)noche.push(x.noche_desp+(x.noche_desp==1?' despertar':' despertares'));
+    if(noche.length)p.push('Noche: '+noche.join(', '));
+    if(x.siestas!==undefined&&x.siestas!==null){
+      var ds=(x.siesta_dur||[]).slice(0,x.siestas).filter(Boolean);
+      p.push(x.siestas+(x.siestas==1?' siesta':' siestas')+(ds.length?' ('+ds.join(', ')+')':''));
+    }
     if(x.irritable)p.push('Irritable '+x.irritable+'/5');
     if(x.panza)p.push('Panza '+x.panza.toLowerCase());
     if(x.rutina)p.push('Rutina: '+x.rutina.toLowerCase());
-    if(x.yo)p.push('Yo: '+x.yo+'/5');
+    if(x.hicimos&&x.hicimos.length)p.push('Hicimos: '+x.hicimos.join(', ').toLowerCase());
+    var yo=[];
+    if(x.yo)yo.push(x.yo+'/5');
+    if(x.descanso)yo.push('descansé: '+x.descanso.toLowerCase());
+    if(yo.length)p.push('Yo: '+yo.join(', '));
     return p.join(' · ');
   }
   function renderWeek(){

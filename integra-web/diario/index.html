@@ -84,6 +84,9 @@
   </section>
 
   <div id="app">
+    <section class="card" style="background:var(--euca-soft);border-color:var(--euca-soft)">
+      <p style="margin:0;font-size:16px">Este diario es <b>opcional</b>. Es para que lleves la cuenta de cómo va tu bebé y te des cuenta de cómo va cambiando. No es para estar pendiente de cada detalle: completá lo que puedas, cuando puedas. 🌿</p>
+    </section>
     <div class="daybar">
       <button id="prev" aria-label="Día anterior">‹</button>
       <div class="daylabel" id="daylabel"></div>
@@ -127,6 +130,25 @@
         <button class="opt" data-v="4"><span>😟</span>Bastante</button>
         <button class="opt" data-v="5"><span>😫</span>Mucho</button>
       </div>
+    </section>
+
+    <section class="card">
+      <p class="q">¿En qué momento estuvo más irritable?</p>
+      <div class="opts" data-k="momento">
+        <button class="opt" data-v="Mañana"><span>🌅</span>Mañana</button>
+        <button class="opt" data-v="Tarde"><span>🌇</span>Tarde</button>
+        <button class="opt" data-v="Noche"><span>🌙</span>Noche</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="q">¿Cómo comió hoy?</p>
+      <div class="opts" data-k="comio">
+        <button class="opt" data-v="Bien"><span>😊</span>Bien</button>
+        <button class="opt" data-v="Le costó"><span>😐</span>Le costó</button>
+        <button class="opt" data-v="Muy mal"><span>😣</span>Muy mal</button>
+      </div>
+      <p class="hint">Teta, mamadera o comidita: cómo succionó, si se enojó, si comió tranquilo.</p>
     </section>
 
     <section class="card">
@@ -313,7 +335,9 @@
       var ds=(x.siesta_dur||[]).slice(0,x.siestas).filter(Boolean);
       p.push(x.siestas+(x.siestas==1?' siesta':' siestas')+(ds.length?' ('+ds.join(', ')+')':''));
     }
-    if(x.irritable)p.push('Irritable '+x.irritable+'/5');
+    if(x.irritable)p.push('Irritable '+x.irritable+'/5'+(x.momento?' (más a la '+x.momento.toLowerCase()+')':''));
+    else if(x.momento)p.push('Más irritable a la '+x.momento.toLowerCase());
+    if(x.comio)p.push('Comió: '+x.comio.toLowerCase());
     if(x.panza)p.push('Panza '+x.panza.toLowerCase());
     if(x.rutina)p.push('Rutina: '+x.rutina.toLowerCase());
     if(x.hicimos&&x.hicimos.length)p.push('Hicimos: '+x.hicimos.join(', ').toLowerCase());

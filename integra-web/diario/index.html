@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Mi diario · Del Alerta a la Calma</title>
+<title>Mi diario · De la Alerta a la Calma</title>
 <meta name="theme-color" content="#5C7566">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -67,7 +67,7 @@
 <header>
   <div class="wrap">
     <h1>Mi diario 🌿</h1>
-    <p id="sub">Del Alerta a la Calma · 2 minutos por día</p>
+    <p id="sub">De la Alerta a la Calma · 2 minutos por día</p>
   </div>
 </header>
 
@@ -372,7 +372,7 @@
   });
 
   function showSetup(){$('setup').style.display='block';$('app').style.display='none';var p=mem.profile||{};$('baby').value=p.baby||'';$('me').value=p.me||'';}
-  function showApp(){$('setup').style.display='none';$('app').style.display='block';var p=mem.profile||{};$('sub').textContent=(p.baby?'El diario de '+p.baby:'Del Alerta a la Calma')+' · 2 minutos por día';render();}
+  function showApp(){$('setup').style.display='none';$('app').style.display='block';var p=mem.profile||{};$('sub').textContent=(p.baby?'El diario de '+p.baby:'De la Alerta a la Calma')+' · 2 minutos por día';render();}
   $('start').addEventListener('click',function(){mem.profile={baby:$('baby').value.trim(),me:$('me').value.trim()};store();showApp();});
   $('rename').addEventListener('click',showSetup);
 

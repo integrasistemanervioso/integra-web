@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consulta 1.1 · De la Alerta a la Calma | Integra Cuerpo &amp; Alma</title>
-<meta name="description" content="Consulta 1.1 online con Noelia Avendaño: miro a tu bebé, te digo qué le está pasando y qué necesita para estar en calma. De 0 a 3 años. USD 390 hasta el 31 de diciembre.">
+<title>Bebé que llora mucho o no duerme · Consulta 1.1 online | Noelia Avendaño</title>
+<meta name="description" content="Tu bebé llora mucho, le cuesta dormir o está muy irritable? Consulta 1.1 online con Noelia Avendaño, kinesióloga: evalúo a tu bebé y te digo qué le pasa y qué necesita para estar en calma. De 0 a 3 años.">
+<link rel="canonical" href="https://integraregulacion.vercel.app/calma/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Consulta 1.1 · De la Alerta a la Calma | Noelia Avendaño">
+<meta property="og:description" content="Miro a tu bebé, te digo qué le está pasando y qué necesita para estar en calma. Online, de 0 a 3 años.">
+<meta property="og:image" content="https://integraregulacion.vercel.app/calma/assets/loop-poster.jpg">
+<meta property="og:url" content="https://integraregulacion.vercel.app/calma/">
+<meta property="og:locale" content="es_AR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -274,6 +281,14 @@
   .stick span{font-weight:800;color:var(--euca-deep);font-size:15px}
   @media (min-width:800px){.stick{display:none}}
   @media (max-width:799px){.wa{bottom:84px}footer{padding-bottom:140px}}
+  .pricebox{border:3px solid var(--euca);text-align:center;box-shadow:0 16px 36px rgba(92,117,102,.16);padding:30px 22px}
+  .old{font-weight:800;color:var(--muted);text-decoration:line-through;font-size:18px}
+  .deadline{margin:14px 0 0;font-weight:800;color:var(--euca-deep)}
+  .incl{text-align:left;margin-top:18px}
+  .incl ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .incl li{padding-left:26px;position:relative}
+  .incl li::before{content:"✓";position:absolute;left:0;color:var(--euca);font-weight:800}
+  .incl em{font-style:normal;color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -287,10 +302,10 @@
         <span class="eyebrow">Consulta 1.1 · De la Alerta a la Calma · online · de 0 a 3 años</span>
         <h1>Miro a tu bebé, te digo qué le está pasando y qué necesita para estar en calma.</h1>
         <p class="lead">Dejás de probar a ciegas. Te llevás un mapa claro de qué hacer, para que tu bebé deje de sufrir y vos dejes de sufrir con él.</p>
-        <div class="chips"><span class="chip">🌿 Cupos limitados por mes</span><span class="chip">💛 USD 390 solo en diciembre</span><span class="chip">🌎 Desde cualquier país</span><span class="chip">⚡ Acceso inmediato al material</span></div>
+        <div class="chips"><span class="chip">💛 USD 390 solo en diciembre</span><span class="chip">🌿 Cupos limitados</span><span class="chip">🌎 Desde cualquier país</span></div>
         <div class="btns">
-          <a class="btn" href="#pagar">Reservar mi lugar</a>
-          <a class="btn btn-ghost" href="#opciones">Ver qué incluye</a>
+          <a class="btn" href="#precio">Reservar mi lugar</a>
+          <a class="btn btn-ghost" href="#mapa">Cómo trabajo</a>
         </div>
       </div>
       <div class="hero-media">
@@ -332,7 +347,7 @@
   </div>
 </section>
 
-<!-- 2. ¿TE PASA ESTO? -->
+<!-- 3. TE PASA -->
 <section>
   <div class="wrap">
     <h2>¿Te pasa esto?</h2>
@@ -340,24 +355,22 @@
       <li>Te cuesta muchísimo calmarlo.</li>
       <li>Le cuesta dormirse y se despierta enseguida.</li>
       <li>Está tenso, se arquea o tiene muchos gases.</li>
-      <li>Sentís que está incómodo y que nada lo ayuda.</li>
       <li>Ya probaste de todo y no se calma.</li>
       <li>Te dijeron que es normal, que ya se le va a pasar, que es una etapa…</li>
       <li>Y vos ya no das más.</li>
     </ul>
     <div class="reframe">
-      <p><strong>No estás exagerando y no es tu culpa.</strong> Que sea común no significa que sea normal.</p>
+      <p><strong>No estás exagerando y no es tu culpa.</strong> Que tu bebé llore todo el tiempo no es normal. Con ese llanto te está mostrando algo. Y eso es lo que yo veo.</p>
     </div>
   </div>
 </section>
 
-<!-- 3. EL MAPA -->
-<section style="padding-top:0">
+<!-- 4. EL MAPA -->
+<section id="mapa" style="padding-top:0">
   <div class="wrap">
     <span class="eyebrow">Lo que hago</span>
     <h2>Te doy el mapa.</h2>
-    <p class="lead">Cuando un bebé está así, su sistema nervioso está en alerta. Pero cada bebé es distinto, y lo que lo tiene así también.</p>
-    <p class="lead">A veces alcanza con calmar su sistema nervioso. A veces, además, hay que cambiar otras cosas. Por eso primero lo evalúo, y después te digo qué necesita.</p>
+    <p class="lead">Cuando un bebé está así, su sistema nervioso está en alerta. Pero cada bebé es distinto, y lo que lo tiene así también. Por eso primero lo evalúo, y después te digo qué necesita. Puede ser:</p>
     <ul class="ways">
       <li>🌿 Calmar su sistema nervioso.</li>
       <li>🤲 Soltar tensión en su espalda o su cuello.</li>
@@ -366,20 +379,31 @@
       <li>📱 Dejar de ofrecerle el teléfono o las pantallas.</li>
       <li>🤍 Darle más tiempo piel con piel.</li>
     </ul>
-    <p class="lead">Hay muchas cosas que pueden estar influyendo en que tu bebé esté como está hoy. Yo uno toda la información y te digo por dónde ir:</p>
-    <ul class="give">
-      <li>Qué podés hacer vos en casa.</li>
-      <li>Qué hacemos juntos.</li>
-      <li>Y si necesita que alguien le trabaje el cuerpo en persona, te lo digo y te guío.</li>
-    </ul>
+    <p class="lead">Yo uno toda la información y te digo por dónde ir: qué podés hacer vos en casa, qué hacemos juntos y, si necesita que alguien le trabaje el cuerpo en persona, te lo digo y te guío.</p>
     <p class="key">Eso es lo que solos no están pudiendo ver. Yo les presto mi mirada.</p>
-    <p class="key">Sin dejarlo llorar, sin destetarlo, sin nada que vaya en contra de lo que sentís. Siempre desde el respeto y el amor: desde lo que necesita tu bebé, y lo que necesitás vos.</p>
+    <p class="lead" style="margin-top:14px">Sin dejarlo llorar, sin destetarlo, sin nada que vaya en contra de lo que sentís. Siempre desde el respeto y el amor.</p>
     <figure style="margin:20px auto 0;max-width:210px"><img src="../assets/fotos/presencial-hero.jpg" alt="Noelia acompañando a una mamá con su bebé en brazos" loading="lazy" style="width:100%;height:auto;display:block;border-radius:20px"></figure>
   </div>
 </section>
 
-<!-- 3b. LO QUE VEO -->
-<section style="padding-top:0">
+<!-- 5. VIDEO -->
+<section class="video-sec">
+  <div class="wrap wide">
+    <div class="video-grid">
+      <div>
+        <span class="eyebrow">Así trabajamos</span>
+        <h2>Mirá cómo lo hacemos.</h2>
+        <p class="lead">Te enseño cómo sostenerlo, cómo moverlo y cómo bajarlo cuando ya está muy irritado. Todo adaptado a tu bebé y a tu familia.</p>
+      </div>
+      <div class="video-box">
+        <video src="assets/asi-trabajamos.mp4" poster="assets/poster.jpg" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. LO QUE VEO -->
+<section>
   <div class="wrap">
     <span class="eyebrow">Cómo lo descubro</span>
     <h2>¿Para qué te pido videos de tu bebé?</h2>
@@ -388,26 +412,25 @@
       <li>Su postura: cómo está boca abajo y boca arriba.</li>
       <li>Cómo se adapta cuando lo sostenés.</li>
       <li>Si gira bien el cuello y la forma de su cabeza.</li>
-      <li>Cómo usa las manos y cómo juega con los juguetes, según su edad.</li>
-      <li>Cómo come: cómo pone los labios, si traga aire, si hace ruido, y cómo está todo su cuerpo mientras come.</li>
-      <li>Cómo está cuando está irritado: la intensidad y lo que muestra su cuerpo cuando llora.</li>
+      <li>Cómo usa las manos y juega, según su edad.</li>
+      <li>Cómo come: cómo pone los labios, si traga aire, si hace ruido y cómo está su cuerpo.</li>
+      <li>Cómo está cuando llora: la intensidad y lo que muestra su cuerpo.</li>
     </ul>
     <details style="margin-top:18px">
       <summary>¿Y la historia clínica para qué es?</summary>
       <div class="det">
-        <p style="margin-top:0">Me ayuda a conocer a tu bebé y a conocerlos a ustedes: cómo fue el embarazo y el parto, cómo es su día a día, cómo se alimenta, en qué momentos está irritado y en cuáles está tranquilo, qué lo calma y qué lo irrita.</p>
-        <p style="margin-bottom:0">Con los videos y la historia clínica uno todos los cabos. Ahí puedo decirte qué está necesitando tu bebé y qué camino seguir.</p>
+        <p style="margin-top:0">Me ayuda a conocer a tu bebé y a conocerlos a ustedes: cómo fue el embarazo y el parto, cómo es su día a día, cómo se alimenta, cuándo está irritado y cuándo tranquilo, qué lo calma y qué lo irrita.</p>
+        <p style="margin-bottom:0">Con los videos y la historia clínica uno todos los cabos. Ahí puedo decirte qué necesita tu bebé y qué camino seguir.</p>
       </div>
     </details>
   </div>
 </section>
 
-<!-- 3c. QUÉ TE LLEVÁS -->
+<!-- 7. QUÉ TE LLEVÁS Y QUÉ CAMBIA -->
 <section style="padding-top:0">
   <div class="wrap">
     <h2>Qué te llevás</h2>
     <ul class="give">
-      <li>Otra forma de ver lo que están viviendo: que tu bebé llore todo el tiempo no es normal. Con ese llanto te está mostrando algo. Y eso es lo que yo veo.</li>
       <li>Saber qué le está pasando a tu bebé y qué necesita para cambiarlo. Eso solo ya te da calma.</li>
       <li>El mapa: los pasos a seguir, en orden.</li>
       <li>Su rutina flexible: lo que no puede faltar en su día para estar en calma.</li>
@@ -419,49 +442,20 @@
     <details style="margin-top:18px">
       <summary>¿A qué me refiero con rutina flexible?</summary>
       <div class="det">
-        <p style="margin-top:0">Es lo que no puede faltar en el día de tu bebé para estar en calma. Te la armo según su historia clínica.</p>
-        <p>No es un horario estricto: el control te pone en alerta, y eso no ayuda a nadie a relajarse.</p>
-        <p>Son estímulos para ir haciendo a lo largo del día: contacto, movimiento y resolver lo que lo esté molestando.</p>
-        <p style="margin-bottom:0">Y te enseño a leer sus señales, para darte cuenta de que tiene sueño antes de que se irrite.</p>
+        <p style="margin-top:0">No es un horario estricto: el control te pone en alerta, y eso no ayuda a nadie a relajarse.</p>
+        <p style="margin-bottom:0">Son estímulos para ir haciendo a lo largo del día: contacto, movimiento y resolver lo que lo esté molestando. Y te enseño a leer sus señales, para darte cuenta de que tiene sueño antes de que se irrite.</p>
       </div>
     </details>
-    <h3 style="margin-top:34px;font-size:26px">Y lo que cambia</h3>
-    <p class="lead" style="margin-top:8px">Cuando tu bebé sale del estado de alerta, hay calma. Y con la calma, todo mejora:</p>
+
+    <h2 style="margin-top:44px">Y lo que cambia</h2>
+    <p class="lead">Cuando tu bebé sale del estado de alerta, hay calma. Y con la calma, todo mejora:</p>
     <div class="outs">
       <div><b>😌 Más tranquilo</b>Baja la irritabilidad y se vuelve menos sensible a los estímulos.</div>
       <div><b>🌙 Duerme mejor</b>Mejora la calidad de su sueño.</div>
       <div><b>🍼 Come y digiere mejor</b>Mejora cómo se alimenta y su digestión. Menos gases.</div>
       <div><b>🤍 Ustedes, mejor</b>Descansan, tienen más calma y vuelven a disfrutar.</div>
     </div>
-    <div class="card" style="border:3px solid var(--euca);text-align:center;margin-top:28px;box-shadow:0 16px 36px rgba(92,117,102,.14)">
-      <span class="eyebrow" style="margin-bottom:6px">Consulta 1.1 · De la Alerta a la Calma</span>
-      <div style="font-weight:800;color:var(--muted);text-decoration:line-through;font-size:18px">USD 500 · $755.000</div>
-      <div class="price" style="margin:6px 0">USD 390</div>
-      <div style="font-weight:700;color:var(--muted)">$590.000 · 30 días de acompañamiento</div>
-      <p style="margin:14px 0 0;font-weight:800;color:var(--euca-deep)">Este valor es solo hasta el 31 de diciembre. Desde enero vuelve a USD 500.</p>
-      <p style="margin:6px 0 0;font-size:16px;color:var(--muted)">🌿 Cupos limitados cada mes.</p>
-      <div class="btns" style="justify-content:center;margin-top:18px"><a class="btn" href="#pagar">Reservar mi lugar</a></div>
-      <p style="margin:12px 0 0;font-size:16px"><a href="#opciones">Ver todo lo que incluye ↓</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 3a. DORMIR -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <h2>Dormir no es un lujo. Es una necesidad.</h2>
-    <p class="lead">Tu bebé necesita dormir para crecer y tener un excelente neurodesarrollo. Y vos necesitás dormir para estar bien.</p>
-    <p class="lead" style="margin-top:12px">Cuando vive en alerta, su cuerpo está lleno de cortisol, la hormona del estrés. Y el tuyo también. Por eso, recuperar el sueño es lo primero.</p>
-    <p class="key">Ustedes también importan. Merecen estar bien y disfrutar esta etapa.</p>
-    <figure style="margin:20px auto 0;max-width:320px"><img src="../assets/fotos/presencial-calma.jpg" alt="Bebé tranquilo mientras Noelia sostiene su cabecita" loading="lazy" style="width:100%;height:auto;display:block;border-radius:20px"></figure>
-  </div>
-</section>
-
-<!-- 3d. IMAGINATE -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <h2>Volver a disfrutar a tu bebé. Y tu vida.</h2>
-    <p class="lead">Imaginate esto:</p>
+    <p class="lead" style="margin-top:22px">Imaginate:</p>
     <ul class="give">
       <li>Lo dejás en la cuna y te tomás unos mates, un café o un té mirando por la ventana.</li>
       <li>Se van al mar, al lago o a la plaza, y él va tranquilo y disfruta.</li>
@@ -472,77 +466,56 @@
   </div>
 </section>
 
-<!-- 3e. CUÁNTO VALE -->
-<section style="padding-top:0">
+<!-- 8. CUÁNTO VALE + PRECIO -->
+<section class="price-sec" id="precio">
   <div class="wrap">
-    <div class="core" style="text-align:center;padding:26px 22px">
-      <b style="font-size:26px">¿Cuánto vale para vos…</b>
-      <ul style="list-style:none;padding:0;margin:14px auto 18px;max-width:460px;display:grid;gap:10px;font-size:19px">
+    <div style="text-align:center;margin-bottom:26px">
+      <h2 style="margin-bottom:14px">¿Cuánto vale para vos…</h2>
+      <ul style="list-style:none;padding:0;margin:0 auto;max-width:480px;display:grid;gap:10px;font-size:19px;font-weight:700;color:var(--euca-deep)">
         <li>…que tu bebé pueda dormir y esté en calma?</li>
         <li>…que vos puedas dormir y tener más calma?</li>
-        <li>…disfrutar a tu bebé, y no estar aguantando a ver si se le pasa el llanto y la irritabilidad?</li>
+        <li>…disfrutar a tu bebé, y no estar aguantando a ver si se le pasa el llanto?</li>
         <li>…saber cómo ayudarlo a que esté mejor?</li>
       </ul>
-      Cada día en alerta es un día más de cansancio para todos.<br><br>
-      Podés seguir probando de todo.<br>O podés saber, en pocos días, qué necesita tu bebé.
-      <div class="btns" style="justify-content:center;margin-top:20px"><a class="btn" href="#pagar" style="background:#fff;color:var(--euca-deep)">Reservar mi lugar</a></div>
+      <p class="lead" style="margin-top:18px">Podés seguir probando de todo. O podés saber, en pocos días, qué necesita tu bebé.</p>
+    </div>
+    <div class="card pricebox" id="opciones">
+      <span class="eyebrow" style="margin-bottom:6px">Consulta 1.1 · De la Alerta a la Calma</span>
+      <div class="old">USD 500 · $755.000</div>
+      <div class="price" style="margin:6px 0">USD 390</div>
+      <div style="font-weight:700;color:var(--muted)">$590.000 · 30 días de acompañamiento</div>
+      <p class="deadline">Este valor es solo hasta el 31 de diciembre. Desde enero vuelve a USD 500.</p>
+      <p style="margin:6px 0 0;font-size:16px;color:var(--muted)">🌿 Cupos limitados cada mes. Cuando se completan, abro lista de espera.</p>
+      <div class="btns" style="justify-content:center;margin-top:18px"><a class="btn" href="#pagar">Reservar mi lugar</a></div>
+      <details class="incl">
+        <summary>Ver todo lo que incluye</summary>
+        <div class="det">
+          <ul>
+            <li>Evaluación de tu bebé con su historia clínica y sus videos: qué le pasa, qué necesita y el mapa de pasos a seguir.</li>
+            <li>Su rutina flexible.</li>
+            <li>Videollamada de 1 hora, bien práctica: te explico qué le pasa, te sacás las dudas y practicamos con tu bebé los balanceos y la forma de cargarlo.</li>
+            <li>WhatsApp abierto los 30 días: me escribís y te respondo en el día (lunes a viernes).</li>
+            <li>Tu diario de seguimiento, si querés: 2 minutos por día. Cada semana me lo mandás y te digo qué ajustar.</li>
+            <li>Todo el material, apenas pagás, para empezar a calmarlo desde hoy: masterclass "No es cólico, es sistema nervioso" <em>(USD 60)</em>, Criar Liviano con videos de balanceos y masajitos, guía para conocer a tu bebé, guía y audio para cuidarte vos <em>(USD 60)</em>, y una receta de aceite natural y relajante para tu bebé.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="incl" style="margin-top:0">
+        <summary>Opcionales</summary>
+        <div class="det">
+          <ul>
+            <li>Seguimiento en vivo por videollamada (30 min): USD 150.</li>
+            <li>Calma + Neurodesarrollo: 10% off.</li>
+            <li>Acompañamientos de 3, 6 y 8 meses, para seguir su desarrollo etapa por etapa.</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- 6. OPCIONES -->
-<section class="plans-sec" id="opciones">
-  <div class="wrap wide">
-    <h2>Qué incluye y cuánto sale</h2>
-    <p style="display:inline-block;background:#fff;border:2px solid var(--euca);color:var(--euca-deep);font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 16px;font-size:16px">🌿 Cupos limitados cada mes, para tener tiempo para cada familia. Cuando se completan, abro lista de espera.</p>
-    <div class="core">
-      <b>Lo más importante de la consulta 1.1: mi mirada</b>
-      Evalúo a tu bebé con su historia clínica y sus videos. Te digo qué le está pasando, qué necesita y qué pasos seguir.<br><br>Y te armo <b style="display:inline;font-family:inherit;font-size:inherit">su rutina flexible</b>: lo que no puede faltar en su día para estar en calma.
-    </div>
-    <div class="gifts">
-      <b>🎁 Incluye todo el material:</b>
-      <ul>
-        <li><span>🎬</span><div>Masterclass "No es cólico, es sistema nervioso" <em>(USD 60)</em></div></li>
-        <li><span>🌿</span><div>Criar Liviano <em>(USD 60)</em>:<br><small>videos de balanceos y masajitos que ayudan a calmarlo y regularlo · guía "Conocer a tu bebé" · guía y audio para cuidarte vos</small></div></li>
-        <li><span>🫙</span><div>Receta de aceite natural y relajante para tu bebé</div></li>
-      </ul>
-      <p class="sep">Solo esto, por separado, sale USD 120. En el 1.1 va incluido.</p>
-    </div>
-    <div class="core" style="background:#fff;color:var(--ink);border-left:6px solid var(--euca);margin-bottom:22px">
-      <b style="color:var(--euca-deep)">✨ Llegás con el camino iluminado</b>
-      Apenas pagás, ya tenés todo el material.
-      <ul style="margin:10px 0 0;padding-left:20px">
-        <li>Empezás a calmarlo desde hoy.</li>
-        <li>Lo ves cuando quieras, las veces que quieras.</li>
-        <li>No tenés que acordarte de todo en una consulta.</li>
-        <li>Llegás con tus dudas, no a oscuras.</li>
-      </ul>
-    </div>
-    <div class="plans" style="grid-template-columns:1fr;max-width:540px;margin:0 auto">
-      <div class="pl hl">
-        <span style="font-size:15px;font-weight:700;color:var(--muted)">Consulta 1.1 online</span>
-        <span class="nm">De la Alerta a la Calma</span>
-        <span style="font-weight:800;color:var(--muted);text-decoration:line-through;font-size:18px">USD 500 · $755.000</span>
-        <span class="pz">USD 390<small>$590.000</small></span>
-        <span style="font-weight:800;color:var(--euca-deep);font-size:16px">Este valor es hasta el 31 de diciembre. Desde enero: USD 500.</span>
-        <span class="who">La calma empieza a llegar en los primeros días. Yo te acompaño durante 30.</span>
-        <ul><li>Evaluación de tu bebé: qué le pasa, qué necesita y el mapa de pasos a seguir</li><li>Su rutina flexible</li><li>Todo el material, apenas pagás</li><li>Videollamada (1 h), bien práctica: te explico qué le pasa, te sacás todas las dudas y practicamos con tu bebé los balanceos y la forma de cargarlo</li><li>Tu diario de seguimiento (si querés): 2 minutos por día para ver cómo va cambiando tu bebé. Cada semana me lo mandás y te digo qué ajustar.</li><li>WhatsApp abierto los 30 días: me escribís y te respondo en el día</li></ul>
-      </div>
-    </div>
-    <div class="perks">
-      <div class="perk"><span>➕</span>¿Querés un seguimiento en vivo por videollamada (30 min)? USD 150.</div>
-      <div class="perk"><span>🎁</span>Calma + Neurodesarrollo: 10% off.</div>
-      <div class="perk"><span>🌱</span>¿Querés que te acompañe más tiempo? También hay acompañamientos de 3, 6 y 8 meses, para seguir su desarrollo etapa por etapa.</div>
-    </div>
-    <div class="btns" style="justify-content:center">
-      <a class="btn" href="#pagar">Reservar mi lugar</a>
-      <a class="btn btn-ghost" href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20tengo%20una%20duda%20sobre%20la%20consulta%201.1">Tengo una duda</a>
-    </div>
-  </div>
-</section>
-
-<!-- 11. CÓMO PAGAR -->
-<section id="pagar" style="padding-top:12px">
+<!-- 9. RESERVAR -->
+<section id="pagar">
   <div class="wrap">
     <h2>Reservá tu lugar</h2>
     <p class="lead">Pagás con el medio de tu país y me mandás el comprobante por WhatsApp. Apenas lo recibo, te mando todo el material.</p>
@@ -579,57 +552,42 @@
     </details>
 
     <div class="btns">
-      <a class="btn" href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20ya%20pagu%C3%A9%20la%20consulta%201.1%20online.%20Te%20mando%20el%20comprobante">Enviar comprobante por WhatsApp</a>
+      <a class="btn" href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20ya%20pagu%C3%A9%20la%20consulta%201.1.%20Te%20mando%20el%20comprobante">Enviar comprobante por WhatsApp</a>
     </div>
-    <h2 style="margin-top:36px">Cómo sigue después</h2>
-    <ol class="paysteps">
-      <li>Te paso la historia clínica y todo el material: la masterclass, Criar Liviano, las guías y la receta.</li>
-      <li>Completás la historia clínica y me mandás videos cortitos de tu bebé por WhatsApp.</li>
-      <li>Evalúo a tu bebé y te armo su rutina flexible. La devolución la coordinamos al menos 5 días después.</li>
-      <li>En una videollamada te digo qué le pasa y qué necesita, te sacás las dudas y practicamos con tu bebé. La teoría ya la viste en el material, así que la usamos para lo práctico.</li>
-      <li>Aplicás todo en casa. Si querés, completás tu diario cada día (2 minutos).</li>
-      <li>Al terminar la semana me mandás el diario y te digo qué ajustar. Y durante los 30 días me escribís por WhatsApp.</li>
-    </ol>
-    <div class="core" style="margin:18px 0 22px"><b>Lo hacemos en equipo</b>Yo busco qué le pasa a tu bebé y qué necesita. Vos lo aplicás en casa, todos los días. Así, en pocos días, empezamos a ver cambios.</div>
-
+    <details style="margin-top:22px">
+      <summary>¿Qué pasa después de pagar?</summary>
+      <div class="det">
+        <ol style="padding-left:20px;margin:0">
+          <li>Te paso la historia clínica y todo el material.</li>
+          <li>Completás la historia clínica y me mandás videos cortitos de tu bebé por WhatsApp.</li>
+          <li>Evalúo a tu bebé y te armo su rutina flexible. La devolución la coordinamos al menos 5 días después.</li>
+          <li>En la videollamada te digo qué le pasa y qué necesita, y practicamos con tu bebé.</li>
+          <li>Aplicás todo en casa y durante los 30 días me escribís por WhatsApp.</li>
+        </ol>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- 12. PREGUNTAS -->
+<!-- 10. PREGUNTAS -->
 <section style="padding-top:0">
   <div class="wrap">
     <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Cómo son los seguimientos?</summary><div class="det">Te acompaño por WhatsApp durante los 30 días y con tu diario semanal: con lo que anotás veo cómo va tu bebé y te digo qué ajustar. Si además querés un seguimiento en vivo por videollamada (30 min), cuesta USD 150.</div></details>
     <details><summary>¿Con la consulta online se arregla todo?</summary><div class="det">Depende de tu bebé. Si quedó en alerta, en general alcanza. Si además tiene tensión en el cuerpo o plagiocefalia, eso se trabaja con las manos, en persona. Si pasa eso, te lo digo y te guío. En San Rafael, lo hacemos conmigo.</div></details>
-    <details><summary>¿Te puedo escribir entre un encuentro y otro?</summary><div class="det">Sí. Durante los 30 días me escribís por WhatsApp y te respondo en el día (de lunes a viernes). Y cada semana me mandás tu diario, así veo cómo viene tu bebé.</div></details>
+    <details><summary>¿Cómo me acompañás durante los 30 días?</summary><div class="det">Por WhatsApp: me escribís y te respondo en el día, de lunes a viernes. Si querés, me mandás tu diario cada semana y te digo qué ajustar. Si además querés un seguimiento en vivo por videollamada (30 min), cuesta USD 150.</div></details>
     <details><summary>¿Sirve si vivo en otro país?</summary><div class="det">Sí. Todo es online y acompaño a familias de todo el mundo. Coordinamos el horario según tu zona.</div></details>
     <details><summary>¿Para qué edad es?</summary><div class="det">De 0 a 3 años. Todo se arma según la edad de tu bebé.</div></details>
     <details><summary>¿Cuál es la diferencia con Criar Liviano y la masterclass?</summary><div class="det">Ahí te enseño a calmar a tu bebé, pero no lo evalúo. En la consulta 1.1 tenés todo eso y además miro a tu bebé: te digo qué le pasa y qué necesita él, en particular.</div></details>
-    <details><summary>¿Y si necesito cambiar la fecha?</summary><div class="det">Avisame con un día de anticipación y buscamos otro. Si avisás a último momento, no te puedo asegurar otra fecha. No hay devoluciones.</div></details>
+    <details><summary>¿Qué pasa si se completan los cupos?</summary><div class="det">Abro lista de espera y te aviso apenas se libera un lugar. <a href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20quiero%20anotarme%20en%20la%20lista%20de%20espera%20de%20la%20consulta%201.1">Anotarme en la lista de espera</a>.</div></details>
+    <details><summary>¿Y si necesito cambiar la fecha?</summary><div class="det">Avisame con un día de anticipación y buscamos otra. Si avisás a último momento, no te puedo asegurar otra fecha. No hay devoluciones.</div></details>
+    <p style="margin-top:16px;font-size:17px">¿Te queda otra duda? <a href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20tengo%20una%20duda%20sobre%20la%20consulta%201.1">Escribime</a>.</p>
   </div>
 </section>
 
-<!-- 4. VIDEO -->
-<section class="video-sec">
-  <div class="wrap wide">
-    <div class="video-grid">
-      <div>
-        <span class="eyebrow">Así trabajamos</span>
-        <h2>Mirá cómo lo hacemos.</h2>
-        <p class="lead">Te enseño cómo sostenerlo, cómo moverlo y cómo bajarlo cuando ya está muy irritado.</p>
-        <p class="lead">Y todo se adapta a tu bebé, a tu familia y a quienes lo cuidan todos los días.</p>
-      </div>
-      <div class="video-box">
-        <video src="assets/asi-trabajamos.mp4" poster="assets/poster.jpg" controls playsinline preload="metadata"></video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9. QUIÉN SOY -->
-<section>
+<!-- 11. QUIÉN SOY -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="me me-grid"><img src="assets/fotos/foto1.jpg" alt="Noelia sonriendo con un bebé en brazos" loading="lazy"><div>
+    <div class="me me-grid"><img src="assets/fotos/foto1.jpg" alt="Noelia Avendaño sonriendo con un bebé en brazos" loading="lazy"><div>
       <span class="eyebrow">Quién te acompaña</span>
       <h2>Soy Noelia Avendaño</h2>
       <p>Licenciada en Kinesiología, con más de 14 años en terapia manual y 8 en Terapia Manual Pediátrica Integrativa. Acompaño a bebés y familias de todo el mundo, de forma presencial y online.</p>
@@ -638,38 +596,26 @@
   </div>
 </section>
 
-<!-- 12b. DESPUÉS -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="card" style="border:2px solid var(--euca)">
-      <span class="eyebrow">El paso siguiente</span>
-      <h3>🌱 Cuando tu bebé ya está tranquilo: Neurodesarrollo</h3>
-      <p style="color:var(--muted);margin-top:8px">Muchas familias no saben qué tiene que ir haciendo su bebé en cada etapa. Ahí te acompaño con juegos y movimientos simples, según su edad.</p>
-      <a class="go" href="../neurodesarrollo/" style="font-weight:800">Conocé Neurodesarrollo →</a>
-    </div>
-  </div>
-</section>
-
-<!-- 13. OTRAS FORMAS -->
+<!-- 12. OTRAS FORMAS -->
 <section style="padding-top:0">
   <div class="wrap">
     <h2>¿Todavía no es tu momento para la consulta 1.1?</h2>
     <div class="next">
       <a class="card" href="../criar-liviano/"><h3>🌿 Criar Liviano</h3><p>Aprendé a calmar a tu bebé con balanceos y masajitos. Todo grabado, a tu ritmo. USD 60 · $90.000, o con la masterclass USD 100 · $150.000.</p><span class="go">Conocé Criar Liviano →</span></a>
       <a class="card" href="../masterclass/"><h3>🎬 Masterclass</h3><p>No es cólico, es sistema nervioso: entendé por qué tu bebé está así. USD 60 · $90.000.</p><span class="go">Conocé la masterclass →</span></a>
+      <a class="card" href="../neurodesarrollo/"><h3>🌱 Neurodesarrollo</h3><p>Cuando tu bebé ya está tranquilo: juegos y movimientos simples para cada etapa.</p><span class="go">Conocé Neurodesarrollo →</span></a>
       <a class="card" href="../guia-calma/"><h3>🤍 Guía Calma</h3><p>Un primer paso gratuito para empezar hoy.</p><span class="go">Quiero la guía →</span></a>
     </div>
   </div>
 </section>
 
-<!-- 14. CIERRE -->
+<!-- 13. CIERRE -->
 <section class="final">
   <div class="wrap">
     <h2>Es posible que tu bebé esté en calma.<br>Y que criar sea más liviano.</h2>
-    <p>Hoy mismo podés empezar con el material. Y en pocos días, saber qué necesita tu bebé. Empecemos, en equipo.</p>
+    <p>USD 390 hasta el 31 de diciembre. Cupos limitados.</p>
     <div class="btns">
       <a class="btn" href="#pagar">Reservar mi lugar</a>
-      <a class="btn btn-ghost" href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20consulta%201.1%20online">Escribime por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -678,7 +624,7 @@
   <a href="../">Integra Cuerpo &amp; Alma</a> · <a href="https://instagram.com/integra_cuerpo.alma">@integra_cuerpo.alma</a>
 </footer>
 
-<div class="stick"><a class="btn" href="#pagar">Reservar mi lugar · USD 390</a></div>
+<div class="stick"><a class="btn" href="#precio">Reservar mi lugar · USD 390</a></div>
 
 <a class="wa" href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20consulta%201.1%20online" aria-label="Escribime por WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.5 16 26.5zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>

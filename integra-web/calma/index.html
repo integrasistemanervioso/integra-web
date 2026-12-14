@@ -231,6 +231,7 @@
 
   .give{list-style:none;padding:0;margin:0;display:grid;gap:10px}
   .give li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 50px;position:relative;font-weight:600}
+  .steps{counter-reset:paso}.steps li{counter-increment:paso}.give.steps li::before{content:counter(paso)}
   .give li::before{content:"✓";position:absolute;left:16px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--euca);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
   .ways{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
   .ways li{background:var(--card);border-radius:16px;padding:16px 20px;border-left:5px solid var(--euca);font-size:17px}
@@ -365,27 +366,34 @@
   </div>
 </section>
 
-<!-- 4. EL MAPA -->
+<!-- 4. EL MÉTODO -->
 <section id="mapa" style="padding-top:0">
   <div class="wrap">
     <span class="eyebrow">Lo que hago</span>
-    <h2>Te doy el mapa.</h2>
-    <p class="lead">Cada bebé llora por algo distinto. No todos los bebés son iguales. Yo te ayudo a descubrir por qué llora el tuyo: qué lo está molestando y qué te intenta decir con su llanto.</p>
-    <p class="lead">El acompañamiento 1.1 es mucho más que una consulta de un ratito. Te llevás las 3 llaves de la calma:</p>
+    <h2>De la Alerta a la Calma: el método de las 3 llaves.</h2>
+    <p class="lead">Cada bebé llora por algo distinto. No es un tip y listo: es un proceso. Yo miro siempre 3 cosas, las 3 llaves:</p>
     <div class="follow">
       <div class="card" style="border:2px solid var(--euca)">
-        <h3>🗝️ Llave 1 · Regular su sistema nervioso</h3>
-        <p>Todo bebé lo necesita: algunos más, otros menos, pero todos. A veces lo que lo molestaba ya pasó, pero lleva tanto tiempo llorando que quedó en ese loop de irritación y necesita ayuda para bajar. Te enseño a darle lo que necesita para estar en calma.</p>
+        <h3>🗝️ Llave 1 · El cuerpo de tu bebé</h3>
+        <p>Si hay algo que le duele o le molesta, y eso lo irrita un montón: una tensión, cómo gira el cuello, cómo se alimenta, si traga aire.</p>
       </div>
       <div class="card" style="border:2px solid var(--euca)">
-        <h3>🗝️ Llave 2 · Regularte vos (corregulación)</h3>
-        <p>Tu bebé necesita tu calma. Se calma junto a vos. Te doy herramientas para soltar el cuerpo, bajar la tensión y estar más en calma, porque vos también importás.</p>
+        <h3>🗝️ Llave 2 · El sistema nervioso de tu bebé</h3>
+        <p>Su historia (cómo fue el embarazo, el parto, sus primeros días, si estuvo internado) y qué estímulos y hábitos lo irritan o lo calman.</p>
       </div>
       <div class="card" style="border:2px solid var(--euca)">
-        <h3>🗝️ Llave 3 · Descubrir qué más necesita</h3>
-        <p>Si hay algo más que lo está molestando, lo encuentro y te digo qué hacer: resolver una tensión en su cuerpo, mejorar cómo se alimenta si no es eficiente o traga aire, o cambiar hábitos que lo irritan, como horarios, pantallas o poco piel con piel. Y si necesita que alguien le trabaje el cuerpo en persona, te digo con quién ir.</p>
+        <h3>🗝️ Llave 3 · Tu sistema nervioso</h3>
+        <p>El de mamá, papá o quien lo cuide. Si no dormís y estás a mil todos los días, obviamente vas a estar mal. Y tu bebé lo siente: se calma junto a vos.</p>
       </div>
     </div>
+    <p class="lead" style="margin-top:22px">Casi siempre están las 3 mezcladas, a veces más una que otra. Y casi siempre se mira una sola. Yo miro las tres juntas.</p>
+    <h3 style="margin-top:26px">Así funciona</h3>
+    <ol class="give steps">
+      <li><b>Miro las 3 llaves</b> con la historia de tu bebé y sus videos.</li>
+      <li><b>Te enseño qué necesita el sistema nervioso de tu bebé</b> para estar bien.</li>
+      <li><b>Te digo si hay algo en su cuerpito</b> que necesite trabajo presencial, y te doy herramientas para ayudarlo desde casa también.</li>
+      <li><b>Te doy herramientas para que tu sistema nervioso</b> también esté bien.</li>
+    </ol>
     <p class="key" style="margin-top:26px">Eso es lo que solos no están pudiendo ver. Yo les presto mi mirada.</p>
     <p class="lead" style="margin-top:14px">Sin dejarlo llorar, sin destetarlo, sin nada que vaya en contra de lo que sentís. Siempre desde el respeto y el amor.</p>
     <figure style="margin:20px auto 0;max-width:210px"><img src="../assets/fotos/presencial-hero.jpg" alt="Noelia acompañando a una mamá con su bebé en brazos" loading="lazy" style="width:100%;height:auto;display:block;border-radius:20px"></figure>
@@ -396,9 +404,9 @@
 <section style="padding-top:0">
   <div class="wrap">
     <h2 id="llevas">Qué te llevás</h2>
-    <p class="lead">Apenas pagás, ya tenés el material de las llaves 1 y 2, para empezar a calmarlo desde hoy.</p>
+    <p class="lead">Apenas pagás, ya tenés todo el material, para empezar a calmarlo desde hoy. Y después, mi mirada sobre tu bebé.</p>
     <div class="card" style="margin-bottom:12px">
-      <h3>🗝️ Llave 1 · Para calmar a tu bebé</h3>
+      <h3>📚 Material · Para calmar a tu bebé</h3>
       <ul class="give" style="margin-top:10px">
         <li>Masterclass "No es cólico, es sistema nervioso".</li>
         <li>Guía para conocer a tu bebé y leer sus señales.</li>
@@ -407,20 +415,20 @@
       </ul>
     </div>
     <div class="card" style="margin-bottom:12px">
-      <h3>🗝️ Llave 2 · Para calmarte vos</h3>
+      <h3>📚 Material · Para calmarte vos</h3>
       <ul class="give" style="margin-top:10px">
         <li>Guía de autocuidado.</li>
         <li>Audio para relajar el cuerpo y soltar las tensiones.</li>
       </ul>
     </div>
     <div class="card" style="border:2px solid var(--euca)">
-      <h3>🗝️ Llave 3 · Mi mirada</h3>
+      <h3>👁️ Mi mirada · Lo que solo tenés en el 1.1</h3>
       <ul class="give" style="margin-top:10px">
-        <li>Evalúo a tu bebé con su historia clínica y sus videos.</li>
+        <li>Miro las 3 llaves: el cuerpo de tu bebé, su sistema nervioso y el tuyo, con su historia clínica y sus videos.</li>
         <li>Te digo qué le está pasando y qué necesita. Eso solo ya te da calma.</li>
         <li>El mapa: los pasos a seguir, en orden.</li>
         <li>Su rutina flexible: te organizo el día y te digo qué estímulos no pueden faltar para que tu bebé esté más en calma.</li>
-        <li>Tu consulta 1.1 por videollamada (1 hora), bien práctica: te explico qué le pasa, te sacás las dudas y practicamos con tu bebé.</li>
+        <li>Videollamada de 1 hora, bien práctica: te explico qué le pasa, te sacás las dudas y practicamos juntas, en vivo, cómo regularlo.</li>
         <li>30 días de acompañamiento por WhatsApp, y tu diario de seguimiento si querés.</li>
       </ul>
     </div>
@@ -475,9 +483,8 @@
       <div class="btns" style="justify-content:center;margin-top:18px"><a class="btn" href="#pagar">Reservar mi lugar</a></div>
       <div class="incl" style="margin:20px 0 14px">
         <ul>
-          <li><b>Llave 1:</b> masterclass, guía y videos para calmar a tu bebé.</li>
-          <li><b>Llave 2:</b> guía y audio para calmarte vos.</li>
-          <li><b>Llave 3:</b> mi mirada: evaluación, mapa, rutina flexible, videollamada y 30 días de WhatsApp.</li>
+          <li><b>Mi mirada:</b> evalúo las 3 llaves, te armo el mapa y la rutina flexible, practicamos en vivo por videollamada y te acompaño 30 días por WhatsApp.</li>
+          <li><b>Todo el material:</b> masterclass, guías y videos para calmar a tu bebé, y guía y audio para calmarte vos.</li>
         </ul>
         <p style="margin:10px 0 0;font-size:16px"><a href="#llevas">Ver el detalle ↑</a></p>
       </div>
@@ -528,7 +535,7 @@
     <details style="margin-top:18px">
       <summary>¿Y la historia clínica para qué es?</summary>
       <div class="det">
-        <p style="margin-top:0">Me ayuda a conocer a tu bebé y a conocerlos a ustedes: cómo fue el embarazo y el parto, cómo es su día a día, cómo se alimenta, cuándo está irritado y cuándo tranquilo, qué lo calma y qué lo irrita.</p>
+        <p style="margin-top:0">Me ayuda a conocer a tu bebé y a conocerlos a ustedes: cómo fue el embarazo y el parto, cómo fueron sus primeros días, si estuvo internado, cómo es su día a día, cómo se alimenta, cuándo está irritado y cuándo tranquilo, qué lo calma y qué lo irrita.</p>
         <p style="margin-bottom:0">Con los videos y la historia clínica uno todos los cabos. Ahí puedo decirte qué necesita tu bebé y qué camino seguir.</p>
       </div>
     </details>
@@ -545,11 +552,11 @@
       <div class="det">
         <ol style="padding-left:20px;margin:0;line-height:1.55">
           <li style="margin-bottom:8px">Pagás y me mandás el comprobante por WhatsApp.</li>
-          <li style="margin-bottom:8px">Te mando la historia clínica y el material de las llaves 1 y 2. Ya podés empezar a entender qué necesita tu bebé para estar en calma y a practicar (🗝️ llave 1), y a regularte vos y ver qué necesitás para estar mejor (🗝️ llave 2). Anotá tus dudas: las resolvemos en el vivo.</li>
+          <li style="margin-bottom:8px">Te mando la historia clínica y todo el material. Ya podés empezar a practicar cómo calmar a tu bebé y cómo regularte vos. Anotá tus dudas: las resolvemos en el vivo.</li>
           <li style="margin-bottom:8px">Completás la historia clínica y me mandás videos cortitos de tu bebé por WhatsApp.</li>
           <li style="margin-bottom:8px"><b>Necesito la historia clínica y los videos al menos 5 días antes de la videollamada</b>, así llego sabiendo todo de tu bebé. Con eso coordinamos el día.</li>
           <li style="margin-bottom:8px">Evalúo a tu bebé y te armo su rutina flexible (en base a lo que necesita tu bebé para estar en calma).</li>
-          <li style="margin-bottom:8px">En la videollamada te digo qué le pasa específicamente a tu bebé, qué necesita y cuáles son los pasos a seguir, y practicamos con tu bebé.</li>
+          <li style="margin-bottom:8px">En la videollamada te digo qué le pasa específicamente a tu bebé, qué necesita y cuáles son los pasos a seguir, y practicamos juntas, en vivo, cómo regularlo.</li>
           <li>Aplicás todo en casa, y durante los 30 días me escribís por WhatsApp.</li>
         </ol>
       </div>
@@ -623,10 +630,10 @@
 <section style="padding-top:0">
   <div class="wrap">
     <h2>¿Todavía no es tu momento para el acompañamiento 1.1?</h2>
-    <p class="lead">Podés empezar por las llaves 1 y 2, a tu ritmo. La llave 3, mi mirada sobre tu bebé, está solo en el acompañamiento 1.1.</p>
+    <p class="lead">Podés empezar solo con el material, a tu ritmo: aprendés a calmar a tu bebé y a regularte vos. Mi mirada sobre las 3 llaves de tu bebé está solo en el acompañamiento 1.1.</p>
     <div class="next">
-      <a class="card" href="../criar-liviano/"><h3>🗝️ Llaves 1 y 2 · Criar Liviano</h3><p>Aprendé a calmar a tu bebé con balanceos y masajitos, y a calmarte vos con una guía y un audio. Todo grabado. USD 60 · $90.000, o con la masterclass USD 100 · $150.000.</p><span class="go">Conocé Criar Liviano →</span></a>
-      <a class="card" href="../masterclass/"><h3>🗝️ Llave 1 · Masterclass</h3><p>No es cólico, es sistema nervioso: entendé por qué tu bebé está así. USD 60 · $90.000.</p><span class="go">Conocé la masterclass →</span></a>
+      <a class="card" href="../criar-liviano/"><h3>📚 Solo el material · Criar Liviano</h3><p>Aprendé a calmar a tu bebé con balanceos y masajitos, y a calmarte vos con una guía y un audio. Todo grabado. USD 60 · $90.000, o con la masterclass USD 100 · $150.000.</p><span class="go">Conocé Criar Liviano →</span></a>
+      <a class="card" href="../masterclass/"><h3>🎥 Masterclass</h3><p>No es cólico, es sistema nervioso: entendé por qué tu bebé está así. USD 60 · $90.000.</p><span class="go">Conocé la masterclass →</span></a>
       <a class="card" href="../guia-calma/"><h3>🤍 Guía Calma</h3><p>Un primer paso gratuito para empezar hoy.</p><span class="go">Quiero la guía →</span></a>
       <a class="card" href="../neurodesarrollo/"><h3>🌱 Neurodesarrollo</h3><p>Cuando tu bebé ya está tranquilo: juegos y movimientos simples para cada etapa.</p><span class="go">Conocé Neurodesarrollo →</span></a>
     </div>

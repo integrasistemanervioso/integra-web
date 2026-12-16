@@ -1,3 +1,25 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/plan-calma",
+      "destination": "/bebe-viajero/",
+      "permanent": false
+    },
+    {
+      "source": "/plan-calma/",
+      "destination": "/bebe-viajero/",
+      "permanent": false
+    },
+    {
+      "source": "/plan-plagiocefalia",
+      "destination": "/bebe-viajero/",
+      "permanent": false
+    },
+    {
+      "source": "/plan-plagiocefalia/",
+      "destination": "/bebe-viajero/",
+      "permanent": false
+    }
+  ]
 }

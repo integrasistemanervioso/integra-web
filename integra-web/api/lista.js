@@ -15,8 +15,9 @@ export async function GET(req) {
     }
     cursor = r.hasMore ? r.cursor : undefined;
   } while (cursor);
-  filas.sort((a, b) => b[0].localeCompare(a[0]));
+  const reales = filas.filter(f => !f[2].endsWith('@example.com')); // sin las pruebas
+  reales.sort((a, b) => b[0].localeCompare(a[0]));
   const fecha = iso => new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', dateStyle: 'short', timeStyle: 'short', hour12: false }).format(new Date(iso)).replace(',', '');
-  const csv = [['Fecha', 'Nombre', 'Mail', 'Acepta mails', 'Guía'], ...filas.map(f => [fecha(f[0]), f[1], f[2], f[3] ? 'Sí' : 'No', f[4]])].map(f => f.map(cel).join(',')).join('\n');
+  const csv = [['Fecha', 'Nombre', 'Mail', 'Acepta mails', 'Guía'], ...reales.map(f => [fecha(f[0]), f[1], f[2], f[3] ? 'Sí' : 'No', f[4]])].map(f => f.map(cel).join(',')).join('\n');
   return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }

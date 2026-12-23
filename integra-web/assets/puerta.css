@@ -13,8 +13,10 @@ html.cerrada .hero img.ph{aspect-ratio:auto!important;height:26vh}
 .pz-card p{margin:0 0 16px}
 .pz-card label.t{display:block;font-weight:700;margin:0 0 5px}
 .pz-card input[type=text],.pz-card input[type=email]{width:100%;font:inherit;font-size:17px;padding:13px 14px;margin:0 0 14px;border:1.5px solid #7C9585;border-radius:14px;background:#fff;color:inherit}
-.pz-card .ck{display:flex;gap:11px;align-items:flex-start;margin:2px 0 18px;cursor:pointer}
-.pz-card .ck input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#48604F}
+.pz-card .ck{display:flex;gap:14px;align-items:center;margin:4px 0 18px;padding:16px;border:2px solid #48604F;border-radius:16px;background:#eef3ee;cursor:pointer}
+.pz-card .ck b{display:block;font-size:18px;line-height:1.3;margin-bottom:3px;color:#48604F}
+.pz-card .ck:has([aria-invalid]){border-color:#9b2c1c;background:#fbeeea}
+.pz-card .ck input{flex:none;width:34px;height:34px;margin:0;accent-color:#48604F}
 .pz-card button{width:100%;border:0;cursor:pointer;background:#48604F;color:#fff;font:inherit;font-weight:800;font-size:18px;padding:16px;border-radius:99px}
 .pz-card :focus-visible{outline:3px solid #E9C46A;outline-offset:2px}
 .pz-card .er{color:#9b2c1c;font-weight:700;margin:-6px 0 12px}

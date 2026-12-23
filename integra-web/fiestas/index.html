@@ -24,7 +24,9 @@ ul{margin:0;padding-left:22px}li{margin-bottom:9px}
 details{background:var(--card);border-radius:18px;padding:0 20px}summary{cursor:pointer;font-weight:800;color:var(--deep);padding:18px 0}details[open]{padding-bottom:16px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ph{display:block;width:100%;height:auto;object-fit:cover;border-radius:22px}
-</style></head><body>
+</style><link rel="stylesheet" href="../assets/puerta.css">
+<script>document.documentElement.classList.add("cerrada")</script>
+</head><body>
 <style>.hero{background:var(--deep);color:#fff;padding:28px 0 0;overflow:hidden}.hero h1{color:#fff}.hero p{font-size:20px;margin-top:14px}.brand{font:700 17px "Baloo 2",sans-serif;margin-bottom:22px}.hero svg{display:block;width:100%;max-width:720px;margin:auto}
 .tw{animation:t 3s ease-in-out infinite alternate}@keyframes t{to{opacity:.35}}</style>
 <header class="hero"><div class="w"><div class="brand">Integra Cuerpo &amp; Alma</div>
@@ -96,4 +98,5 @@ for(const i of document.querySelectorAll('#bag input')){try{i.checked=localStora
 if(new Date()>=new Date(2027,0,1)){document.querySelectorAll('.promo').forEach(e=>e.remove());
 for(const [k,u,a] of [['p10','390','590.000'],['p30','500','755.000']]){const p=document.getElementById(k);p.querySelector('.usd').textContent='USD '+u;p.querySelectorAll('.ars').forEach(e=>e.textContent='$'+a);const l=p.querySelector('a.pay');l.href='https://paypal.me/avendanonoe/'+u+'USD';l.textContent='Comprar · PayPal USD '+u;p.querySelector('.cp').textContent='Comprar en Argentina · $'+a}}
 for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const d=b.nextElementSibling;d.hidden=false;try{await navigator.clipboard.writeText('noe.kine')}catch{d.querySelector('span').textContent=''}});
-}</script></body></html>
+}</script><script onerror="document.documentElement.classList.remove('cerrada')" src="../assets/puerta.js" data-guia="Fiestas en calma"></script>
+</body></html>

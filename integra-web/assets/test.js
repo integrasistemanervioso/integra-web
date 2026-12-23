@@ -17,8 +17,7 @@
   var R={
     masterclass:{n:'Masterclass',b:'"No es cólico, es sistema nervioso". Para entender por qué tu bebé está así y empezar a ayudarlo hoy. Grabada, la ves cuando quieras.',p:'USD 60 · $90.000',u:'masterclass/'},
     combo:{n:'Criar Liviano + Masterclass',b:'Entendés por qué tu bebé está así y aprendés qué hacer con tus manos: balanceos, masajitos y un momento para calmarte vos. Todo grabado, a tu ritmo.',p:'USD 100 · $150.000 (te ahorrás USD 20)',u:'criar-liviano/#pagar'},
-    esencial:{n:'Consulta 1:1 Esencial',b:'Masterclass + Criar Liviano + evalúo a tu bebé y te digo qué le pasa + practicamos en vivo balanceos y masajitos.',p:'USD 290 · $440.000',u:'calma/#opciones'},
-    pro:{n:'Consulta 1:1 Pro',b:'Evalúo a tu bebé, te cuento todo en una videollamada, practicamos juntas y armamos su rutina flexible. Con seguimiento por Zoom.',p:'USD 440 · $670.000',u:'calma/#opciones'},
+    alerta:{n:'De la Alerta a la Calma',b:'Mi acompañamiento para tu bebé y para vos: lo evalúo, te digo qué le pasa y qué necesita, practicamos en vivo por videollamada y te acompaño por WhatsApp. Incluye todo el material grabado.',p:'Desde USD 290 · $440.000',u:'calma/#opciones'},
     plancalma:{n:'Plan Bebé Viajero',b:'4 o 5 sesiones en San Rafael, en días seguidos: trabajo con mis manos su cuerpito, lo ayudo a regularse y les enseño a ustedes a seguir en casa.',p:'Desde $880.000 · USD 590',u:'bebe-viajero/'},
     neuro:{n:'Neurodesarrollo 1:1',b:'Qué tiene que ir haciendo tu bebé según su edad, y juegos y movimientos simples para acompañarlo.',p:'Desde USD 240 · $362.400',u:'neurodesarrollo/'},
     plagio:{n:'Plan Bebé Viajero',b:'4 o 5 sesiones en San Rafael, en días seguidos, trabajando con mis manos su cabecita, su cuello y su boca.',p:'Desde $880.000 · USD 590',u:'bebe-viajero/'},
@@ -31,7 +30,7 @@
     if(A.que==='neuro') return 'neuro';
     if(A.que==='cabeza') return 'plagio';
     if(A.como==='manos') return 'plancalma';
-    if(A.como==='mirar') return A.cuanto==='todo'?'pro':'esencial';
+    if(A.como==='mirar') return 'alerta';
     if(A.como==='sola') return A.cuanto==='todo'?'combo':'criar';
     return A.cuanto==='todo'?'combo':'masterclass';
   }

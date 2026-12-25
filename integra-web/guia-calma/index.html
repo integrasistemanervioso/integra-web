@@ -142,8 +142,31 @@
   .pdf{display:inline-block;margin-top:8px;color:var(--euca-d);font-weight:600;border-bottom:1px solid var(--euca)}
   .wa{position:fixed;right:16px;bottom:16px;z-index:10;width:56px;height:56px;border-radius:50%;background:var(--euca-d);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.orb,.scroll{animation:none}}
+  /* DOS FORMAS */
+  .offer{background:var(--crema);border:1px solid var(--euca);border-radius:22px;padding:28px 22px}
+  .offer.top{border:3px solid var(--euca-d)}
+  .offer h3{font-size:31px;margin-bottom:10px}
+  .offer ul{list-style:none;margin:4px 0 20px}
+  .offer li{padding-left:22px;position:relative;margin-bottom:8px}
+  .offer li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--tierra)}
+  .plan{background:var(--euca-l);border-radius:18px;padding:20px 18px;margin-bottom:14px}
+  .plan h4{font-family:"Lora",serif;font-weight:500;font-size:22px;color:var(--euca-d);line-height:1.25;margin-bottom:4px}
+  .plan p{margin-bottom:10px}
+  .pr .usd{font-size:30px;color:var(--euca-d)} .pr .ars{font-size:20px;font-weight:600} .pr s{color:var(--gris)}
+  .buy{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:17px;line-height:1.3;text-align:center;background:var(--euca-d);color:#fff;padding:16px 14px;border-radius:40px;margin-top:10px}
+  .buy:focus-visible,.voces summary:focus-visible{outline:3px solid var(--tierra);outline-offset:3px}
+  .al{background:#fff;border-radius:14px;padding:14px 16px;margin-top:12px}
+  .note{margin:4px 0 0}
+  .voces{padding:40px 0}
+  .voces>h3{font-size:27px;margin-bottom:14px}
+  .voz{background:var(--arena);border-radius:18px;padding:18px;margin-bottom:12px}
+  .voz p{margin-bottom:10px}
+  .voz summary{cursor:pointer;font-weight:600;color:var(--euca-d);padding:12px 0 4px}
+  .voz details audio{margin-top:8px}
+  .paid{background:var(--euca-d);color:#fff;border-radius:22px;padding:26px 22px;margin-top:18px}
+  .paid h3{color:#fff}.paid .buy{background:var(--crema);color:var(--euca-d)}
+  .ask{text-align:center;margin:24px 0 0}.ask a{font-weight:600;color:var(--euca-d);text-decoration:underline}
 </style>
-<link rel="stylesheet" href="../assets/test.css">
 <link rel="stylesheet" href="../assets/puerta.css?v=2">
 <script>document.documentElement.classList.add("cerrada")</script>
 </head>
@@ -274,27 +297,61 @@
 </section>
 
 <!-- CAMINOS -->
-<section style="padding-top:20px">
+<section id="seguir" style="padding-top:20px">
   <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">¿Y ahora?</div>
-      <h2>No tenés que hacerlo <em>sola</em>.</h2>
+    <div class="kicker">No tenés que hacerlo sola</div>
+    <h2>Te puedo ayudar de <em>dos formas</em>.</h2>
+    <p>Esta guía es el primer paso. Regular es dar calma, y eso se aprende. Elegí cómo seguir y empezá hoy.</p>
+
+    <div class="offer top">
+      <div class="tag">1 · Yo miro a tu bebé</div>
+      <h3>De la Alerta a la Calma</h3>
+      <p><b>Mi espacio personalizado para tu bebé y para vos.</b> Evalúo a tu bebé, te digo qué lo está irritando y te enseño a calmarlo. Para que dejes de probar de todo y sepas qué necesita. Desde tu casa, estés donde estés.</p>
+      <p>Miro las 3 llaves: su sistema nervioso, el tuyo y su cuerpito.</p>
+      <ul><li>Me contás su historia y me mandás videos cortitos</li><li>Hacemos una videollamada de 1 hora: te digo qué le pasa y practicamos juntas</li><li>Te llevás un plan claro para tu bebé</li><li>Te acompaño de cerca por WhatsApp</li><li>Tenés también todo el material grabado</li></ul>
+      <div class="plan" id="p10"><h4>10 días de acompañamiento</h4><p>Si está irritado y le cuesta dormir, pero duerme.</p>
+        <p class="pr"><s class="promo">USD 390</s> <b class="usd">USD 290</b> <span class="ars">$440.000</span></p>
+        <a class="buy pay" href="https://paypal.me/avendanonoe/290USD">Comprar · PayPal USD 290</a>
+        <button class="buy cp" type="button">Comprar en Argentina · $440.000</button>
+        <div class="al" hidden>Transferí <b class="ars">$440.000</b> al alias <b>noe.kine</b><br>Noelia Soledad Avendaño (Mercado Pago)<br><span role="status">Alias copiado, pegalo en tu banco</span></div>
+      </div>
+      <div class="plan" id="p30"><h4>30 días de acompañamiento</h4><p>Si está muy irritado, llora horas y casi no duerme.</p>
+        <p class="pr"><s class="promo">USD 500</s> <b class="usd">USD 390</b> <span class="ars">$590.000</span></p>
+        <a class="buy pay" href="https://paypal.me/avendanonoe/390USD">Comprar · PayPal USD 390</a>
+        <button class="buy cp" type="button">Comprar en Argentina · $590.000</button>
+        <div class="al" hidden>Transferí <b class="ars">$590.000</b> al alias <b>noe.kine</b><br>Noelia Soledad Avendaño (Mercado Pago)<br><span role="status">Alias copiado, pegalo en tu banco</span></div>
+      </div>
+      <p class="promo note"><b>Precio de diciembre.</b> El 1 de enero sube.</p>
     </div>
 
-    <p>Respondé 3 preguntas rapidísimas y te digo cómo seguir.</p>
-    <div class="quiz">
-      <span class="qtag">Test · 3 preguntas</span>
-      <p class="qtitle" style="font-family:Lora,Georgia,serif">¿Cómo sigo?</p>
-      <p class="qsub">Tocá 3 respuestas y te digo qué necesitás.</p>
-      <div id="qbox" data-base="../" data-from="la Guía Calma"></div>
+    <div class="voces">
+      <h3>Escuchá a las familias</h3>
+      <div class="voz"><p><b>Belu, mamá de Lunita.</b> Lunita recién se dormía a las 7 de la mañana.</p><audio controls preload="none" aria-label="Audio de Belu, parte 1" src="../assets/audio/testimonio-belu-lunita-1.mp3"></audio>
+        <details><summary>Seguir escuchando a Belu</summary><audio controls preload="none" aria-label="Audio de Belu, parte 2" src="../assets/audio/testimonio-belu-lunita-2.mp3"></audio><audio controls preload="none" aria-label="Audio de Belu, parte 3" src="../assets/audio/testimonio-belu-lunita-3.mp3"></audio></details></div>
+      <div class="voz"><p><b>Chiara, mamá de Lolo.</b> Su proceso online.</p><audio controls preload="none" aria-label="Audio de Chiara" src="../assets/audio/testimonio-chiara-lolo.mp3"></audio></div>
+      <div class="voz"><p><b>Marina, mamá de Ámbar.</b> Su proceso online.</p><audio controls preload="none" aria-label="Audio de Marina" src="../assets/audio/testimonio-marina-ambar.mp3"></audio></div>
     </div>
-    <p style="margin-top:22px;text-align:center"><a href="../" style="text-decoration:underline;color:var(--euca-d);font-weight:600">O mirá todo lo que hago →</a></p>
+
+    <div class="offer">
+      <div class="tag">2 · Aprendés vos, con videos y guías</div>
+      <h3>Las llaves en casa</h3>
+      <p><b>Para entender a tu bebé y saber qué hacer antes de que se desborde.</b> Todo grabado, lo ves cuando puedas y empezás hoy. Acá no evalúo a tu bebé: te enseño a calmarlo a él y a calmarte vos.</p>
+      <ul><li>Una clase para entender por qué llora y qué necesita</li><li>Una guía para conocer a tu bebé y leer sus señales</li><li>Videos de balanceos y masajitos</li><li>Una guía y un audio para calmarte vos</li></ul>
+      <div class="plan"><p class="pr"><b class="usd">USD 100</b> <span class="ars">$150.000</span></p>
+        <a class="buy" href="https://paypal.me/avendanonoe/100USD">Comprar · PayPal USD 100</a>
+        <a class="buy" href="https://mpago.la/1oR9Yz9">Comprar en Argentina · $150.000</a></div>
+      <p class="note">Si después querés que mire a tu bebé, te descuento lo que ya pagaste.</p>
+    </div>
+
+    <div class="paid"><h3>Ya pagaste?</h3><p>Mandame el comprobante por WhatsApp y te paso todo.</p>
+      <a class="buy" href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20ya%20pagu%C3%A9%2C%20te%20mando%20el%20comprobante">Mandar el comprobante</a></div>
+    <p class="ask">Tenés dudas, o pagás de otra forma desde tu país? <a href="https://wa.me/5492604419242?text=Hola%20Noe%2C%20le%C3%AD%20la%20Gu%C3%ADa%20Calma%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n">Escribime y te ayudo</a></p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><b>Noelia Avendaño</b><br>Integra Cuerpo &amp; Alma<br><a class="pdf" href="guia-calma.pdf" download>Descargar la guía en PDF</a></div>
+    <div><b>Noelia Avendaño</b><br>Integra Cuerpo &amp; Alma</div>
     <div><a href="https://wa.me/5492604419242">WhatsApp +54 9 260 441 9242</a><br><a href="https://instagram.com/integra_cuerpo.alma">@integra_cuerpo.alma</a></div>
   </div>
 </footer>
@@ -314,7 +371,13 @@
   const cycle = () => { t.textContent = 'Inhalá por la nariz…'; setTimeout(() => t.textContent = 'Soltá por la boca…', 5000); };
   cycle(); setInterval(cycle, 10000);
 </script>
-<script src="../assets/test.js"></script>
+<script>{
+// desde el 1 de enero de 2027 se muestran los precios nuevos de De la Alerta a la Calma
+if(new Date()>=new Date(2027,0,1)){document.querySelectorAll('.promo').forEach(e=>e.remove());
+for(const [k,u,a] of [['p10','390','590.000'],['p30','500','755.000']]){const p=document.getElementById(k);p.querySelector('.usd').textContent='USD '+u;p.querySelectorAll('.ars').forEach(e=>e.textContent='$'+a);const l=p.querySelector('a.pay');l.href='https://paypal.me/avendanonoe/'+u+'USD';l.textContent='Comprar · PayPal USD '+u;p.querySelector('.cp').textContent='Comprar en Argentina · $'+a}}
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const d=b.nextElementSibling;d.hidden=false;try{await navigator.clipboard.writeText('noe.kine')}catch{d.querySelector('span').textContent=''}});
+const au=[...document.querySelectorAll('audio')];au.forEach(a=>a.addEventListener('play',()=>au.forEach(o=>o!==a&&o.pause())));
+}</script>
 <script onerror="document.documentElement.classList.remove('cerrada')" src="../assets/puerta.js?v=2" data-guia="Guía Calma"></script>
 </body>
 </html>
